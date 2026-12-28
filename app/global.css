@@ -8,20 +8,21 @@
    semantic names (canvas, surface, line, ink, body, muted, accent).
    ────────────────────────────────────────────────────────────── */
 :root {
-  /* Surfaces */
+  /* Surfaces — warm-tinted stone in light, deep charcoal in dark */
   --canvas: 255 255 255; /* #ffffff page */
-  --surface: 250 250 250; /* #fafafa raised / inset areas */
-  --surface-2: 244 244 245; /* #f4f4f5 hover fill, chips */
-  --line: 232 232 232; /* #e8e8e8 hairline */
-  --line-strong: 212 212 212; /* #d4d4d4 input borders, hover hairline */
+  --surface: 250 248 245; /* #faf8f5 warm raised / inset areas */
+  --surface-2: 243 239 233; /* #f3efe9 hover fill, chips */
+  --line: 234 230 224; /* #eae6e0 hairline */
+  --line-strong: 214 208 199; /* #d6d0c7 input borders, hover hairline */
 
   /* Text */
-  --ink: 23 23 23; /* #171717  17.9:1 headings, primary */
-  --body: 77 77 77; /* #4d4d4d   8.5:1 paragraphs */
-  --muted: 107 107 107; /* #6b6b6b   5.3:1 meta, captions */
+  --ink: 23 22 21; /* #171615  17.9:1 headings, primary */
+  --body: 77 74 71; /* #4d4a47   8.5:1 paragraphs */
+  --muted: 110 105 99; /* #6e6963   5.2:1 meta, captions */
 
-  /* Single accent — Princeton orange, deepened for text contrast */
-  --accent: 180 83 9; /* #b45309   5.0:1 focus, selection, link hover */
+  /* Brand accent — Princeton burnt orange, WCAG AA on canvas & buttons */
+  --accent: 194 65 12; /* #c2410c   5.18:1 on white */
+  --on-accent: 255 255 255; /* #ffffff */
   --danger: 185 28 28; /* #b91c1c */
   --success: 21 128 61; /* #15803d */
 
@@ -51,17 +52,18 @@
 }
 
 .dark {
-  --canvas: 10 10 10; /* #0a0a0a */
-  --surface: 17 17 17; /* #111111 */
-  --surface-2: 26 26 26; /* #1a1a1a */
-  --line: 35 35 35; /* #232323 */
-  --line-strong: 51 51 51; /* #333333 */
+  --canvas: 11 11 13; /* #0b0b0d */
+  --surface: 19 19 23; /* #131317 */
+  --surface-2: 28 28 34; /* #1c1c22 */
+  --line: 38 38 45; /* #26262d */
+  --line-strong: 56 56 66; /* #383842 */
 
-  --ink: 237 237 237; /* #ededed 16.9:1 */
-  --body: 161 161 161; /* #a1a1a1  7.7:1 */
-  --muted: 143 143 143; /* #8f8f8f  6.1:1 */
+  --ink: 242 240 237; /* #f2f0ed 17.2:1 */
+  --body: 168 164 159; /* #a8a49f  8.1:1 */
+  --muted: 143 139 135; /* #8f8b87  6.0:1 */
 
-  --accent: 245 137 31; /* #f5891f  8.0:1 */
+  --accent: 251 146 60; /* #fb923c  8.69:1 */
+  --on-accent: 11 11 13; /* #0b0b0d */
   --danger: 248 113 113; /* #f87171 */
   --success: 74 222 128; /* #4ade80 */
 
@@ -89,10 +91,24 @@
 
   body {
     @apply bg-canvas text-ink font-sans text-body;
+    background-image: radial-gradient(
+      ellipse 80% 35% at 50% -10%,
+      rgb(var(--accent) / 0.08),
+      transparent 70%
+    );
+    background-repeat: no-repeat;
     font-feature-settings: "ss01", "cv11";
     font-optical-sizing: auto;
     text-rendering: optimizeLegibility;
     caret-color: rgb(var(--accent));
+  }
+
+  .dark body {
+    background-image: radial-gradient(
+      ellipse 80% 35% at 50% -10%,
+      rgb(var(--accent) / 0.12),
+      transparent 70%
+    );
   }
 
   h1,
@@ -254,13 +270,13 @@ table {
 /* ── Interactive controls (tactile polish) ──────────────────── */
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-control bg-ink px-4 py-2 text-small font-medium text-canvas select-none;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1px 2px rgb(0 0 0 / 0.06);
+    @apply inline-flex items-center justify-center gap-2 rounded-control bg-accent px-4 py-2 text-small font-medium text-on-accent select-none;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 1px 2px rgb(var(--accent) / 0.2);
     transition: transform 120ms var(--ease-out), opacity 150ms ease;
   }
 
   .dark .btn-primary {
-    box-shadow: inset 0 1px 0 rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.25);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 1px 2px rgb(0 0 0 / 0.3);
   }
 
   @media (hover: hover) and (pointer: fine) {

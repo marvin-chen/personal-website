@@ -53,12 +53,12 @@ export default function Page() {
         </div>
 
         <div className="shrink-0 animate-reveal-support">
-          <div className="relative overflow-hidden rounded-card size-24 sm:size-28">
+          <div className="relative overflow-hidden rounded-card size-32 sm:size-40 shadow-[0_10px_28px_-10px_rgb(var(--accent)/0.22)]">
             <Image
               src="/Headshot.jpg"
               alt="Marvin Chen"
-              width={112}
-              height={112}
+              width={320}
+              height={320}
               priority
               className="size-full object-cover"
             />
@@ -113,7 +113,10 @@ export default function Page() {
               key={skill.name}
               className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3 sm:gap-4"
             >
-              <dt className="text-small font-medium text-ink">{skill.name}</dt>
+              <dt className="flex items-center gap-2 text-small font-medium text-ink">
+                <span className="size-1.5 shrink-0 rounded-full bg-accent/80" aria-hidden="true" />
+                {skill.name}
+              </dt>
               <dd className="text-small text-body sm:col-span-2">
                 {skill.items}
               </dd>

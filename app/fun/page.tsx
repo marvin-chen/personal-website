@@ -65,7 +65,7 @@ export default function Fun() {
         <WordScrambleGame />
       </section>
 
-      <figure className="border-l-2 border-line-strong pl-5 py-1 max-w-measure">
+      <figure className="border-l-2 border-accent pl-5 py-1 max-w-measure">
         <blockquote className="text-lead text-ink">
           &ldquo;The best way to predict the future is to create it.&rdquo;
         </blockquote>

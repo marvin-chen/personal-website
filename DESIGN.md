@@ -9,15 +9,16 @@ All colors are stored as RGB channel triplets in `app/global.css` and exposed vi
 
 | Role | Light | Dark | Light Contrast | Dark Contrast | Usage |
 |---|---|---|---|---|---|
-| `canvas` | `#ffffff` | `#0a0a0a` | — | — | Page background |
-| `surface` | `#fafafa` | `#111111` | — | — | Inset panels, code blocks, form wells |
-| `surface-2` | `#f4f4f5` | `#1a1a1a` | — | — | Subtle hover fills, neutral chips |
-| `line` | `#e8e8e8` | `#232323` | — | — | 1px hairlines, section dividers |
-| `line-strong` | `#d4d4d4` | `#333333` | — | — | Input borders, interactive hover hairlines |
-| `ink` | `#171717` | `#ededed` | 17.9:1 | 16.9:1 | Headings, primary labels, active nav |
-| `body` | `#4d4d4d` | `#a1a1a1` | 8.5:1 | 7.7:1 | Body paragraphs |
-| `muted` | `#6b6b6b` | `#8f8f8f` | 5.3:1 | 6.1:1 | Dates, metadata, captions |
-| `accent` | `#b45309` | `#f5891f` | 5.0:1 | 8.0:1 | Focus rings, selection, active accents |
+| `canvas` | `#ffffff` | `#0b0b0d` | — | — | Page background |
+| `surface` | `#faf8f5` | `#131317` | — | — | Warm-tinted raised / inset panels, form wells |
+| `surface-2` | `#f3efe9` | `#1c1c22` | — | — | Subtle hover fills, neutral chips |
+| `line` | `#eae6e0` | `#26262d` | — | — | 1px hairlines, section dividers |
+| `line-strong` | `#d6d0c7` | `#383842` | — | — | Input borders, interactive hover hairlines |
+| `ink` | `#171615` | `#f2f0ed` | 17.9:1 | 17.2:1 | Headings, primary labels, active nav |
+| `body` | `#4d4a47` | `#a8a49f` | 8.5:1 | 8.1:1 | Body paragraphs |
+| `muted` | `#6e6963` | `#8f8b87` | 5.2:1 | 6.0:1 | Dates, metadata, captions |
+| `accent` | `#c2410c` | `#fb923c` | 5.18:1 | 8.69:1 | Primary CTAs, active nav, company/category highlights, focus rings |
+| `on-accent` | `#ffffff` | `#0b0b0d` | 5.18:1 | 8.69:1 | Foreground text on accent buttons |
 | `danger` | `#b91c1c` | `#f87171` | 6.5:1 | 7.3:1 | Validation and form errors |
 | `success` | `#15803d` | `#4ade80` | 5.1:1 | 11.4:1 | Confirmation states |
 

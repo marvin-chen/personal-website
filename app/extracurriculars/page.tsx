@@ -73,7 +73,7 @@ export default function Extracurriculars() {
         {stats.map((stat) => (
           <div key={stat.label} className="px-4 py-4 sm:px-6">
             <dt className="text-caption text-muted">{stat.label}</dt>
-            <dd className="mt-1 font-mono text-heading font-semibold text-ink tabular-nums">
+            <dd className="mt-1 font-mono text-heading font-semibold text-accent tabular-nums">
               {stat.value}
             </dd>
           </div>
@@ -90,7 +90,7 @@ export default function Extracurriculars() {
                   {activity.role}
                 </p>
               </div>
-              <span className="shrink-0 rounded-control border border-line bg-surface px-2.5 py-0.5 text-caption text-muted self-start">
+              <span className="shrink-0 rounded-control border border-accent/20 bg-accent/10 px-2.5 py-0.5 text-caption font-medium text-accent self-start">
                 {activity.category}
               </span>
             </div>

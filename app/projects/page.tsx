@@ -68,7 +68,9 @@ export default function Projects() {
             <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
               <div className="min-w-0">
                 <h2 className="text-heading text-ink">{project.title}</h2>
-                <p className="text-meta text-muted">{project.category}</p>
+                <p className="text-meta font-medium text-accent">
+                  {project.category}
+                </p>
               </div>
               {project.github && (
                 <a

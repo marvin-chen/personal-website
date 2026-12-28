@@ -64,12 +64,16 @@ export default function Experience() {
               <div className="min-w-0">
                 <h2 className="text-heading text-ink">{exp.title}</h2>
                 <p className="text-small text-muted">
-                  <span className="font-medium text-ink">{exp.company}</span>
+                  <span className="font-medium text-accent">{exp.company}</span>
                   {" / "}
                   {exp.type}
                 </p>
               </div>
-              <time className="shrink-0 font-mono text-meta text-muted tabular-nums">
+              <time
+                className={`shrink-0 font-mono text-meta tabular-nums ${
+                  exp.date === "Ongoing" ? "font-medium text-accent" : "text-muted"
+                }`}
+              >
                 {exp.date}
               </time>
             </div>

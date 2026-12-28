@@ -197,7 +197,7 @@ export default function WordScrambleGame() {
           ) : (
             <>
               <div className="rounded-control border border-line bg-canvas p-5 space-y-2">
-                <span className="inline-block rounded-control border border-line bg-surface px-2 py-0.5 text-caption text-muted">
+                <span className="inline-block rounded-control border border-accent/20 bg-accent/10 px-2 py-0.5 text-caption font-medium text-accent">
                   {currentWord.category}
                 </span>
                 <p className="font-mono text-title tracking-widest text-ink break-all">

@@ -25,8 +25,12 @@ export function Navbar() {
         <div className="flex items-center justify-between">
           <Link
             href="/"
-            className="text-small font-semibold tracking-tight text-ink transition-opacity duration-150 hover:opacity-75"
+            className="inline-flex items-center gap-2 text-small font-semibold tracking-tight text-ink transition-opacity duration-150 hover:opacity-75"
           >
+            <span
+              className="size-2 rounded-full bg-accent"
+              aria-hidden="true"
+            />
             {metaData.name}
           </Link>
           <div className="sm:hidden">

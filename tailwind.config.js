@@ -40,6 +40,7 @@ module.exports = {
         body: token("body"),
         muted: token("muted"),
         accent: token("accent"),
+        "on-accent": token("on-accent"),
         danger: token("danger"),
         success: token("success"),
       },
