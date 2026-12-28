@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 const extracurriculars = [
   {
     title: "COS (Computer Science) Council",
-    role: "President",
+    role: "President, Academic Chair",
     description:
-      "Spearhead initiatives to improve students' academic experiences and bridge communication between students and faculty.",
+      "Led academic initiatives for 800+ Princeton CS students from May 2023 to May 2026, launching a mentorship program and hands-on coding workshops while bridging communication between students and faculty.",
     category: "Leadership",
   },
   {
@@ -64,8 +64,8 @@ export default function Extracurriculars() {
       <header className="max-w-measure space-y-2 animate-reveal-lead">
         <h1 className="text-title text-ink">Extracurricular Activities</h1>
         <p className="text-body text-muted">
-          Campus involvement and leadership experiences that have shaped my
-          personal and professional growth.
+          Campus communities and leadership roles from my time at Princeton that
+          meant a lot to me.
         </p>
       </header>
 

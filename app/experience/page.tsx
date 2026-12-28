@@ -5,35 +5,45 @@ import { TechChip } from "../components/tech-chip";
 
 export const metadata: Metadata = {
   title: "Experience",
-  description: "Work experience across software engineering, retail technology, and academia.",
+  description:
+    "Work experience across software engineering, healthcare technology, retail tech, and teaching.",
 };
 
 const experiences = [
   {
+    title: "Software Engineer",
+    company: "Color Health",
+    date: "Jul 2026 - Present",
+    type: "Customer Operations & Platform, San Francisco",
+    description:
+      "Owned an internal eligibility configuration tool from design to launch, cutting account setup time by 90% (10 minutes to under 1 minute) as enterprise accounts grew from 50+ to 150+. Designed a preprocessing pipeline to split multi-client health plan eligibility files into isolated feeds, removing ingestion routing errors, and built custom Claude Code Skills for automated diff analysis and same-day PR reviews.",
+    techStack: ["Python", "TypeScript", "React", "PostgreSQL", "Claude"],
+  },
+  {
     title: "Information Technology Intern",
     company: "L'Oréal",
-    date: "Jun 2025 – Aug 2025",
-    type: "Technology",
+    date: "Jun 2025 - Aug 2025",
+    type: "Retail Technology, Berkeley Heights",
     description:
-      "AMER Retail Omnisales Technology Team. Streamlined legacy POS integrations by producing technical documentation for 5+ interconnected systems. Piloted clienteling prototypes, streamlining online-to-offline customer flow for 3+ retail locations.",
+      "Wrote integration patterns and developer documentation for a legacy POS system connecting to 5+ third-party APIs, helping engineers ramp up faster with fewer integration errors. Built interactive React clienteling prototypes (projected +10% online-to-offline engagement) and ran in-person store demos and UAT with Aesop and Kiehl's teams.",
     techStack: ["Confluence", "React", "Node.js"],
   },
   {
     title: "Computer Science Undergraduate Course Assistant",
     company: "Princeton University",
-    date: "Ongoing",
-    type: "Academic",
+    date: "Sep 2023 - May 2026",
+    type: "Academic, Princeton",
     description:
-      "Grade and provide feedback for CS courses, including Intro CS and Advanced Programming Techniques. Assist students with programming concepts and debugging.",
+      "Mentored 300+ students across Intro CS and Advanced Programming Techniques, walking through core concepts and debugging strategies while helping refine automated grading scripts and rubrics.",
     techStack: ["Java", "Python", "HTML/CSS", "JavaScript"],
   },
   {
     title: "Trading System Development Intern",
     company: "Mirae Asset Securities",
-    date: "Jun 2024 – Aug 2024",
-    type: "Technology",
+    date: "Jun 2024 - Aug 2024",
+    type: "Quant Algo Team, Seoul",
     description:
-      "Enhanced trading platform performance and improved end-to-end critical path latency. Worked on high-frequency trading systems and optimization.",
+      "Reduced critical-path latency by 15% in a C++ high-frequency trading platform by profiling production bottlenecks with GDB and removing unnecessary dynamic memory allocations.",
     techStack: ["C++"],
   },
   {
@@ -42,7 +52,7 @@ const experiences = [
     date: "Winter 2023",
     type: "Research",
     description:
-      "Performed research and data analysis, compiled salary benchmark reports using Tableau/Excel. Analyzed market trends and compensation data.",
+      "Researched market and compensation trends and compiled salary benchmark reports using Tableau and Excel.",
     techStack: ["Tableau"],
   },
 ];
@@ -53,8 +63,8 @@ export default function Experience() {
       <header className="max-w-measure space-y-2 animate-reveal-lead">
         <h1 className="text-title text-ink">Work Experience</h1>
         <p className="text-body text-muted">
-          My journey through academia, technology, and business; simultaneously
-          building skills and making an impact.
+          Where I&apos;ve worked across healthcare software, retail technology,
+          trading systems, and teaching.
         </p>
       </header>
 
@@ -72,7 +82,9 @@ export default function Experience() {
               </div>
               <time
                 className={`shrink-0 font-mono text-meta tabular-nums ${
-                  exp.date === "Ongoing" ? "font-medium text-accent" : "text-muted"
+                  exp.date.includes("Present")
+                    ? "font-medium text-accent"
+                    : "text-muted"
                 }`}
               >
                 {exp.date}
@@ -96,8 +108,8 @@ export default function Experience() {
 
       <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
         <p className="text-small text-muted">
-          Interested in working together? I&apos;m always open to new
-          opportunities.
+          Always happy to chat about interesting engineering problems or new
+          ideas.
         </p>
         <div className="flex flex-wrap items-center gap-3">
           <Link href="/resume" className="btn-primary">
