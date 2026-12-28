@@ -1,10 +1,10 @@
 export const metaData = {
   baseUrl: "https://marvinchen.vercel.app/",
-  title: "Home",
+  title: "Marvin Chen",
   name: "Marvin Chen",
   ogImage: "/Headshot.jpg",
   description:
-    "Marvin Chen's personal website! "
+    "Marvin Chen — Computer Science student at Princeton University.",
 };
 
 export const socialLinks = {

@@ -1,40 +1,29 @@
-# Marvin Chen's Portfolio 
+# Marvin Chen — Personal Website
 
-This portfolio is built using Nextfolio, a clean, fast, and lightweight portfolio template powered by [Next.js](https://nextjs.org/), [Vercel](https://vercel.com/), and [Tailwind CSS](https://tailwindcss.com/).
+Personal website of Marvin Chen, Computer Science student at Princeton University. Built with Next.js, TypeScript, Tailwind CSS, and Geist.
 
-## About This Portfolio
+## Local Development
 
-This site showcases my professional experience, projects, and skills as a Computer Science student at Princeton University. It's designed to provide a comprehensive overview of my academic and professional journey in the field of technology. Always trying to improve this website, and open to suggestions! 
+```bash
+pnpm install
+pnpm dev
+```
 
-## Technologies Used
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-- Framework: [Next.js](https://nextjs.org/)
-- Styling: [Tailwind CSS](https://tailwindcss.com/)
-- Deployment: [Vercel](https://vercel.com/)
+## Production Build
 
-## Features
+```bash
+pnpm build
+pnpm start
+```
 
-- Responsive design for optimal viewing on all devices
-- Dark mode toggle for improved readability
-- SEO optimization for better visibility
-- Dynamic content generation for projects and experiences
+## Design System
 
-## Acknowledgements
-
-This portfolio is built on the Nextfolio template, an open-source project that provides a solid foundation for creating personal websites. Special thanks to:
-
-- The creators of Nextfolio for their excellent template
-- Vercel for their powerful hosting and deployment platform
-- The open-source community for their continuous contributions to web development tools and frameworks
+Visual tokens, typography scale, and layout guardrails are documented in [DESIGN.md](./DESIGN.md).
 
 ## Contact
-
-For any inquiries or opportunities, please reach out to me at:
 
 - Email: marvinchen@princeton.edu
 - LinkedIn: [Marvin Chen](https://www.linkedin.com/in/marvin-chen-242374218)
 - GitHub: [marvin-chen](https://github.com/marvin-chen)
-
-## License
-
-This project is open-source and available under the MIT License.
