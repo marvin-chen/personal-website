@@ -36,14 +36,7 @@ module.exports = {
         ink: token("ink"),
         body: token("body"),
         muted: token("muted"),
-        accent: {
-          DEFAULT: token("accent"),
-          // Legacy hues — removed once every page is migrated (Phase 2).
-          blue: "#0ea5e9",
-          purple: "#8b5cf6",
-          emerald: "#10b981",
-          amber: "#f59e0b",
-        },
+        accent: token("accent"),
         danger: token("danger"),
         success: token("success"),
       },

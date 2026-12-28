@@ -1,141 +1,119 @@
 import React from "react";
 import type { Metadata } from "next";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { FaGithub } from "react-icons/fa";
+import { socialLinks } from "../config";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "My Projects",
+  description:
+    "Technical work spanning web development, machine learning, and software engineering.",
 };
 
 const projects = [
   {
     title: "Signable",
-    description: "ASL flashcard app with side-by-side comparison feature designed to help users learn American Sign Language through interactive visual learning.",
-    techStack: ["HTML", "CSS", "Javascript", "Bootstrap", "Flask", "Jinja2", "Docker"],
-    color: "accent-blue",
-    category: "Web Application"
+    description:
+      "ASL flashcard app with side-by-side comparison feature designed to help users learn American Sign Language through interactive visual learning.",
+    techStack: [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Bootstrap",
+      "Flask",
+      "Jinja2",
+      "Docker",
+    ],
+    category: "Web Application",
   },
   {
     title: "Pokémon Classifier",
-    description: "Novel multimodal neural network that combines image recognition and numerical data analysis to accurately classify Pokémon species.",
+    description:
+      "Novel multimodal neural network that combines image recognition and numerical data analysis to accurately classify Pokémon species.",
     techStack: ["Matplotlib", "Scikit-learn", "Python", "TensorFlow"],
     github: "https://github.com/marvin-chen/cos-independent-work",
-    color: "accent-emerald",
-    category: "Machine Learning"
+    category: "Machine Learning",
   },
   {
     title: "TigerRetail",
-    description: "User-friendly interface for peer-to-peer commerce on campus, facilitating safe and convenient transactions between students.",
-    techStack: ["Svelte", "Typescript"],
+    description:
+      "User-friendly interface for peer-to-peer commerce on campus, facilitating safe and convenient transactions between students.",
+    techStack: ["Svelte", "TypeScript"],
     github: "https://github.com/tigerappsorg/tigerretail-2",
-    color: "accent-purple",
-    category: "E-commerce Platform"
+    category: "E-commerce Platform",
   },
   {
     title: "Hoagie Mail",
-    description: "Official email distribution system for clubs and organizations, efficiently serving over 5,000 students across campus.",
-    techStack: ["Typescript", "Go"],
+    description:
+      "Official email distribution system for clubs and organizations, efficiently serving over 5,000 students across campus.",
+    techStack: ["TypeScript", "Go"],
     github: "https://github.com/HoagieClub/mail",
-    color: "accent-amber",
-    category: "Communication System"
-  }
+    category: "Communication System",
+  },
 ];
 
 export default function Projects() {
   return (
-    <div className="min-h-screen py-12">
-      {/* Header */}
-      <div className="text-center mb-16 animate-fade-in-up">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6 bg-gradient-to-r from-accent-blue to-accent-purple bg-clip-text text-transparent leading-relaxed pb-2">
-          Projects
-        </h1>
-        <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-          A showcase of my technical work spanning web development, machine learning, and software engineering
+    <div className="space-y-12">
+      <header className="max-w-measure space-y-2">
+        <h1 className="text-title text-ink">Projects</h1>
+        <p className="text-body text-muted">
+          A showcase of my technical work spanning web development, machine
+          learning, and software engineering.
         </p>
-      </div>
+      </header>
 
-      {/* Projects Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-        {projects.map((project, index) => {
-          return (
-            <div 
-              key={index} 
-              className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-lg transition-shadow duration-300 animate-fade-in-up"
-              style={{animationDelay: `${index * 0.2}s`}}
-            >
-              <div className="relative z-10">
-                {/* Project header */}
-                <div className="flex items-start justify-between mb-6">
-                  <div>
-                    <h2 className="text-2xl font-bold mb-1">
-                      {project.title}
-                    </h2>
-                    <span className={`text-${project.color} text-sm font-medium`}>
-                      {project.category}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Description */}
-                <p className="text-gray-600 dark:text-gray-300 text-base leading-relaxed mb-6">
-                  {project.description}
-                </p>
-
-                {/* Tech Stack */}
-                <div className="mb-6">
-                  <h3 className="text-gray-500 dark:text-gray-400 font-semibold mb-3 text-sm uppercase tracking-wide">
-                    Technology Stack
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {project.techStack.map((tech, techIndex) => (
-                      <span 
-                        key={techIndex}
-                        className={`px-3 py-1 bg-${project.color}/10 border border-${project.color}/20 rounded-full text-sm text-${project.color} font-medium`}
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* GitHub Link */}
-                {project.github && (
-                  <a 
-                    href={project.github} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className={`inline-flex items-center gap-2 px-6 py-3 bg-${project.color} text-white rounded-lg hover:bg-${project.color}/90 transition-colors duration-300`}
-                  >
-                    <FaGithub className="w-4 h-4" />
-                    View on GitHub
-                    <FaExternalLinkAlt className="w-3 h-3" />
-                  </a>
-                )}
+      <ul className="divide-y divide-line border-t border-b border-line">
+        {projects.map((project) => (
+          <li key={project.title} className="py-7 space-y-3">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+              <div className="min-w-0">
+                <h2 className="text-heading text-ink">{project.title}</h2>
+                <p className="text-meta text-muted">{project.category}</p>
               </div>
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center gap-1.5 text-small font-medium text-ink underline decoration-line-strong underline-offset-[3px] hover:decoration-accent"
+                >
+                  <FaGithub className="size-3.5" aria-hidden="true" />
+                  Source
+                </a>
+              )}
             </div>
-          );
-        })}
-      </div>
 
-      {/* Call to action */}
-      <div className="text-center mt-16 animate-fade-in-up" style={{animationDelay: '1s'}}>
-        <div className="bg-gradient-to-r from-accent-blue/10 to-accent-purple/10 rounded-2xl p-8 border border-gray-200 dark:border-gray-700 max-w-2xl mx-auto">
-          <h3 className="text-2xl font-bold mb-4">
-            Interested in collaborating?
-          </h3>
-          <p className="text-gray-600 dark:text-gray-300 text-lg mb-6">
-            I'm always open to discussing new opportunities and innovative projects.
-          </p>
-          <a 
-            href="https://github.com/marvin-chen" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-3 bg-accent-blue text-white rounded-lg hover:bg-accent-blue/90 transition-colors duration-300"
-          >
-            <FaGithub className="w-5 h-5" />
-            Explore More on GitHub
-          </a>
-        </div>
+            <p className="max-w-measure text-body text-body">
+              {project.description}
+            </p>
+
+            <ul className="flex flex-wrap gap-1.5 pt-1" aria-label="Technology stack">
+              {project.techStack.map((tech) => (
+                <li
+                  key={tech}
+                  className="rounded-control border border-line bg-surface px-2.5 py-0.5 text-caption text-body"
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+        <p className="text-small text-muted">
+          Interested in collaborating? Explore more repositories on GitHub.
+        </p>
+        <a
+          href={socialLinks.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-control border border-line-strong bg-canvas px-4 py-2 text-small font-medium text-ink"
+        >
+          <FaGithub className="size-4" aria-hidden="true" />
+          Explore More on GitHub
+        </a>
       </div>
     </div>
   );

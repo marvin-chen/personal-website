@@ -1,57 +1,50 @@
-// removed twitter and rss.xml footer
 "use client";
 
 import React from "react";
-import {
-  FaGithub,
-  FaInstagram,
-  FaLinkedinIn,
-} from "react-icons/fa6";
+import { FaGithub, FaInstagram, FaLinkedinIn } from "react-icons/fa6";
 import { TbMailFilled } from "react-icons/tb";
 import { metaData, socialLinks } from "app/config";
 
 const YEAR = new Date().getFullYear();
 
-function SocialLink({ href, icon: Icon }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer">
-      <Icon />
-    </a>
-  );
-}
-
-function SocialLinks() {
-  return (
-    <div className="flex text-lg gap-3.5 float-right transition-opacity duration-300 hover:opacity-90">
-      <SocialLink href={socialLinks.github} icon={FaGithub} />
-      <SocialLink href={socialLinks.instagram} icon={FaInstagram} />
-      <SocialLink href={socialLinks.linkedin} icon={FaLinkedinIn} />
-      <SocialLink href={socialLinks.email} icon={TbMailFilled} />
-    </div>
-  );
-}
+const links = [
+  { href: socialLinks.github, label: "GitHub", icon: FaGithub },
+  { href: socialLinks.linkedin, label: "LinkedIn", icon: FaLinkedinIn },
+  { href: socialLinks.instagram, label: "Instagram", icon: FaInstagram },
+  { href: socialLinks.email, label: "Email", icon: TbMailFilled },
+];
 
 export default function Footer() {
   return (
-    <small className="block lg:mt-24 mt-16 text-[#1C1C1C] dark:text-[#D4D4D4]">
-      <time>© {YEAR}</time>{" "}
-      <a
-        className="no-underline"
-        href={socialLinks.github}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Marvin Chen
-      </a>
-      <style jsx>{`
-        @media screen and (max-width: 480px) {
-          article {
-            padding-top: 2rem;
-            padding-bottom: 4rem;
-          }
-        }
-      `}</style>
-      <SocialLinks />
-    </small>
+    <footer className="mt-16 border-t border-line py-8">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-meta text-muted">
+          <time>© {YEAR}</time>{" "}
+          <a
+            href={socialLinks.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-ink hover:text-accent"
+          >
+            {metaData.name}
+          </a>
+        </p>
+
+        <div className="flex items-center gap-4">
+          {links.map(({ href, label, icon: Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              className="text-muted hover:text-ink"
+            >
+              <Icon className="size-4" aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </footer>
   );
 }

@@ -13,13 +13,13 @@ import { metaData } from "./config";
 export const metadata: Metadata = {
   metadataBase: new URL(metaData.baseUrl),
   title: {
-    default: metaData.title,
-    template: `%s | ${metaData.title}`,
+    default: metaData.name,
+    template: `%s | ${metaData.name}`,
   },
   description: metaData.description,
   openGraph: {
     images: metaData.ogImage,
-    title: metaData.title,
+    title: metaData.name,
     description: metaData.description,
     url: metaData.baseUrl,
     siteName: metaData.name,
@@ -46,7 +46,8 @@ export const metadata: Metadata = {
   },
 };
 
-const cx = (...classes) => classes.filter(Boolean).join(" ");
+const cx = (...classes: Array<string | false | null | undefined>) =>
+  classes.filter(Boolean).join(" ");
 
 export default function RootLayout({
   children,
@@ -54,7 +55,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={cx(GeistSans.variable, GeistMono.variable)}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={cx(GeistSans.variable, GeistMono.variable)}
+    >
       <head>
         <link
           rel="alternate"
@@ -75,21 +80,15 @@ export default function RootLayout({
           title="JSON Feed"
         />
       </head>
-      <body className="antialiased bg-canvas text-ink min-h-screen">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-        >          
-          <main className="relative z-10 flex-auto min-w-0 mt-2 md:mt-6 px-6 sm:px-4 md:px-0 max-w-[900px] w-full mx-auto">
+      <body className="antialiased bg-canvas text-ink min-h-dvh">
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <div className="flex min-h-dvh flex-col mx-auto w-full max-w-page px-6">
             <Navbar />
-            <div>
-              {children}
-            </div>
+            <main className="flex-1 min-w-0 py-10 md:py-14">{children}</main>
             <Footer />
-            <Analytics />
-            <SpeedInsights />
-          </main>
+          </div>
+          <Analytics />
+          <SpeedInsights />
         </ThemeProvider>
       </body>
     </html>

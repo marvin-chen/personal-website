@@ -1,152 +1,127 @@
-import React from 'react';
-import { FaGraduationCap, FaCode, FaUsers, FaGlobeAmericas, FaDownload, FaExternalLinkAlt, FaFileAlt } from 'react-icons/fa';
-import { SiPython, SiJavascript, SiReact, SiTypescript } from 'react-icons/si';
+import React from "react";
+import type { Metadata } from "next";
+import { FaExternalLinkAlt } from "react-icons/fa";
+
+export const metadata: Metadata = {
+  title: "About",
+  description: "About Marvin Chen — education, core technologies, and resume.",
+};
+
+const resumeLink =
+  "https://drive.google.com/file/d/11IFZPgodvg4nvAYTpNK8aUfzt3xMWazl/view?usp=sharing";
+
+const highlights = [
+  {
+    title: "Education",
+    description:
+      "Computer Science student at Princeton University with focus on AI and software engineering.",
+  },
+  {
+    title: "Technical Skills",
+    description:
+      "Proficient in Python, Java, JavaScript, and modern web development frameworks.",
+  },
+];
+
+const technologies = ["Python", "JavaScript", "React", "TypeScript"];
 
 export default function About() {
-  const resumeLink = "https://drive.google.com/file/d/11IFZPgodvg4nvAYTpNK8aUfzt3xMWazl/view?usp=sharing";
-
-  const highlights = [
-    {
-      icon: FaGraduationCap,
-      title: "Education",
-      description: "Computer Science student at Princeton University with focus on AI and software engineering",
-      color: "accent-blue"
-    },
-    {
-      icon: FaCode,
-      title: "Technical Skills",
-      description: "Proficient in Python, Java, JavaScript, and modern web development frameworks",
-      color: "accent-emerald"
-    }
-  ];
-
-  const technologies = [
-    { icon: SiPython, name: "Python", color: "text-blue-600" },
-    { icon: SiJavascript, name: "JavaScript", color: "text-yellow-500" },
-    { icon: SiReact, name: "React", color: "text-blue-400" },
-    { icon: SiTypescript, name: "TypeScript", color: "text-blue-700" }
-  ];
-
   return (
-    <div className="min-h-screen py-12">
-      {/* Header */}
-      <div className="text-center mb-16 animate-fade-in-up">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6 bg-gradient-to-r from-accent-blue to-accent-purple bg-clip-text text-transparent">
-          About Me
-        </h1>
-        <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-          I'm Marvin! 
-          My passion lies in leveraging technology to solve complex problems and create innovative solutions.
+    <div className="space-y-14">
+      <header className="max-w-measure space-y-2">
+        <h1 className="text-title text-ink">About Me</h1>
+        <p className="text-lead text-muted">
+          I&apos;m Marvin. My passion lies in leveraging technology to solve
+          complex problems and create innovative solutions.
         </p>
-      </div>
+      </header>
 
-      {/* Main Content */}
-      <div className="max-w-6xl mx-auto mb-16">
-        <div className="grid md:grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          {/* Text Content */}
-          <div className="space-y-6 animate-fade-in-up" style={{animationDelay: '0.1s'}}>
-            <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-              With a strong foundation in programming, I'm always eager to learn 
-              and apply new technologies. My academic journey has equipped me with skills in machine learning, data analysis, 
-              and software development.
-            </p>
-            <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-              Beyond academics, I enjoy contributing to open-source projects, reading up on the latest tech trends, and engaging with 
-              the tech community. I believe in the power of collaboration and continuous learning to drive innovation.
-            </p>
-            <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-              I'm passionate about creating impactful solutions that bridge the gap between technology and real-world problems, 
-              particularly in areas like AI, web development, and data science.
-            </p>
-          </div>
+      <section className="max-w-measure space-y-4 text-body text-body">
+        <p>
+          With a strong foundation in programming, I&apos;m always eager to
+          learn and apply new technologies. My academic journey has equipped me
+          with skills in machine learning, data analysis, and software
+          development.
+        </p>
+        <p>
+          Beyond academics, I enjoy contributing to open-source projects,
+          reading up on the latest tech trends, and engaging with the tech
+          community. I believe in the power of collaboration and continuous
+          learning to drive innovation.
+        </p>
+        <p>
+          I&apos;m passionate about creating impactful solutions that bridge the
+          gap between technology and real-world problems, particularly in areas
+          like AI, web development, and data science.
+        </p>
+      </section>
 
-          {/* Technologies */}
-          <div className="animate-fade-in-up" style={{animationDelay: '0.2s'}}>
-            <h3 className="text-2xl font-bold mb-6 text-center">Core Technologies</h3>
-            <div className="grid grid-cols-2 gap-6">
-              {technologies.map((tech, index) => {
-                const IconComponent = tech.icon;
-                return (
-                  <div 
-                    key={index}
-                    className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-lg transition-shadow duration-300 text-center"
-                  >
-                    <IconComponent className={`w-12 h-12 ${tech.color} mx-auto mb-3`} />
-                    <h4 className="font-semibold">{tech.name}</h4>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </div>
+      <section aria-labelledby="highlights-heading" className="border-t border-line pt-10">
+        <h2 id="highlights-heading" className="text-heading text-ink mb-6">
+          Focus &amp; Technologies
+        </h2>
 
-      {/* Highlights Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-        {highlights.map((highlight, index) => {
-          const IconComponent = highlight.icon;
-          return (
-            <div 
-              key={index}
-              className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-lg transition-shadow duration-300 animate-fade-in-up"
-              style={{animationDelay: `${0.3 + index * 0.05}s`}}
+        <dl className="divide-y divide-line border-t border-b border-line">
+          {highlights.map((item) => (
+            <div
+              key={item.title}
+              className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3 sm:gap-4"
             >
-              <div className="flex items-start gap-4">
-                <IconComponent className={`w-8 h-8 text-${highlight.color} flex-shrink-0 mt-1`} />
-                <div>
-                  <h3 className={`text-xl font-bold text-${highlight.color} mb-3`}>
-                    {highlight.title}
-                  </h3>
-                  <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-                    {highlight.description}
-                  </p>
-                </div>
-              </div>
+              <dt className="text-small font-medium text-ink">{item.title}</dt>
+              <dd className="text-small text-body sm:col-span-2">
+                {item.description}
+              </dd>
             </div>
-          );
-        })}
-      </div>
+          ))}
+          <div className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-3 sm:gap-4 sm:items-center">
+            <dt className="text-small font-medium text-ink">
+              Core Technologies
+            </dt>
+            <dd className="sm:col-span-2">
+              <ul className="flex flex-wrap gap-1.5">
+                {technologies.map((tech) => (
+                  <li
+                    key={tech}
+                    className="rounded-control border border-line bg-surface px-2.5 py-0.5 text-caption text-body"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </section>
 
-      {/* Resume Section */}
-      <div id="resume" className="mt-16 animate-fade-in-up" style={{animationDelay: '0.5s'}}>
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold text-center mb-8 bg-gradient-to-r from-accent-emerald to-accent-blue bg-clip-text text-transparent">
-            Resume
-          </h2>
-          <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-sm border border-gray-200 dark:border-gray-700 text-center">
-            {/* Icon */}
-            <div className="flex justify-center mb-6">
-              <div className="bg-accent-blue/10 p-6 rounded-full">
-                <FaFileAlt className="w-12 h-12 text-accent-blue" />
-              </div>
-            </div>
-
-            {/* Title */}
-            <h3 className="text-2xl font-bold mb-3">Professional Resume</h3>
-            <p className="text-gray-600 dark:text-gray-300 mb-6 max-w-xl mx-auto">
-              View my complete resume with detailed experience, education, and qualifications below.
+      <section
+        id="resume"
+        aria-labelledby="resume-heading"
+        className="border-t border-line pt-10 scroll-mt-8"
+      >
+        <div className="flex flex-col gap-5 rounded-card border border-line bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <h2 id="resume-heading" className="text-heading text-ink">
+              Resume
+            </h2>
+            <p className="text-small text-body">
+              Complete overview of experience, education, and qualifications.
             </p>
-
-            {/* Action Buttons */}
-            <div className="flex justify-center">
-              <a 
-                href={resumeLink} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="inline-flex items-center gap-3 px-6 py-3 bg-accent-blue text-white rounded-lg hover:bg-accent-blue/90 transition-colors duration-300 font-medium"
-              >
-                <FaExternalLinkAlt className="w-4 h-4" />
-                View Online
-              </a>
-            </div>
-
-            {/* Note */}
-            <p className="text-gray-500 dark:text-gray-400 text-sm mt-4">
+            <p className="text-caption text-muted">
               Last updated: October 2025
             </p>
           </div>
+
+          <a
+            href={resumeLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-control bg-ink px-4 py-2 text-small font-medium text-canvas"
+          >
+            <FaExternalLinkAlt className="size-3.5" aria-hidden="true" />
+            View Online
+          </a>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
