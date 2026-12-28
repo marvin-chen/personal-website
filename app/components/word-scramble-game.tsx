@@ -171,7 +171,7 @@ export default function WordScrambleGame() {
           className="rounded-control border border-success/30 bg-success/5 p-5 space-y-1 animate-state-in"
         >
           <p className="text-body font-semibold text-ink">
-            Game Complete — {score}/5
+            Game Complete ({score}/5)
           </p>
           <p className="text-small text-body">
             {score >= 4

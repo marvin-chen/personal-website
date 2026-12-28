@@ -5,7 +5,7 @@ import { SiPokemon } from "react-icons/si";
 
 export const metadata: Metadata = {
   title: "Fun",
-  description: "Beyond code and algorithms — languages, hiking, Pokémon, and a quick game.",
+  description: "Beyond code and algorithms: languages, hiking, Pokémon, and a quick game.",
 };
 
 const WordScrambleGame = dynamic(
@@ -41,7 +41,7 @@ export default function Fun() {
       <header className="max-w-measure space-y-2 animate-reveal-lead">
         <h1 className="text-title text-ink">Beyond the Code</h1>
         <p className="text-body text-muted">
-          Beyond code and algorithms — here&apos;s what makes me tick.
+          Beyond code and algorithms, here&apos;s a bit of what makes me tick.
         </p>
       </header>
 
