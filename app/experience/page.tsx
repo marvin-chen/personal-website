@@ -100,7 +100,7 @@ export default function Experience() {
           opportunities.
         </p>
         <div className="flex flex-wrap items-center gap-3">
-          <Link href="/about#resume" className="btn-primary">
+          <Link href="/resume" className="btn-primary">
             View Full Resume
           </Link>
           <Link href="/projects" className="btn-secondary">

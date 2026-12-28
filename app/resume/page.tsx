@@ -14,8 +14,10 @@ export const metadata: Metadata = {
   description: "Marvin Chen — resume, experience, and qualifications.",
 };
 
-const resumeLink =
-  "https://drive.google.com/file/d/1n8N75ERAceBj_ZuXHF6Jeaur0aIvRXkg/view?usp=sharing";
+const RESUME_FILE_ID = "11IFZPgodvg4nvAYTpNK8aUfzt3xMWazl";
+const resumeViewUrl = `https://drive.google.com/file/d/${RESUME_FILE_ID}/view?usp=sharing`;
+const resumeEmbedUrl = `https://drive.google.com/file/d/${RESUME_FILE_ID}/preview`;
+const resumeDownloadUrl = `https://drive.google.com/uc?export=download&id=${RESUME_FILE_ID}`;
 
 const quickLinks = [
   {
@@ -41,48 +43,53 @@ const quickLinks = [
 export default function Resume() {
   return (
     <div className="space-y-12">
-      <header className="max-w-measure space-y-2 animate-reveal-lead">
-        <h1 className="text-title text-ink">Resume</h1>
-        <p className="text-body text-muted">
-          Download or view my complete professional resume with detailed
-          experience and qualifications.
-        </p>
-      </header>
-
-      <section className="rounded-card border border-line bg-surface p-6 sm:p-8 space-y-5 animate-reveal-support">
-        <div className="space-y-1.5">
-          <h2 className="text-heading text-ink">Marvin Chen — Resume</h2>
-          <p className="max-w-measure text-small text-body">
-            A comprehensive overview of my education, experience, skills, and
-            achievements in computer science and software development.
+      <header className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between animate-reveal-lead">
+        <div className="max-w-measure space-y-2">
+          <h1 className="text-title text-ink">Resume</h1>
+          <p className="text-body text-muted">
+            Education, experience, and qualifications. Last updated October 2025.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <a
-            href={resumeLink}
+            href={resumeDownloadUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-primary"
           >
-            <FaExternalLinkAlt className="size-3.5" aria-hidden="true" />
-            View Resume Online
+            <FaDownload className="size-3.5" aria-hidden="true" />
+            Download PDF
           </a>
           <a
-            href={resumeLink}
+            href={resumeViewUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-secondary"
           >
-            <FaDownload className="size-3.5" aria-hidden="true" />
-            Download PDF
+            <FaExternalLinkAlt className="size-3.5" aria-hidden="true" />
+            Open in Drive
           </a>
         </div>
+      </header>
 
-        <p className="text-caption text-muted">Last updated: December 2024</p>
+      <section
+        aria-label="Embedded resume preview"
+        className="overflow-hidden rounded-card border border-line bg-surface animate-reveal-support"
+      >
+        <iframe
+          src={resumeEmbedUrl}
+          title="Marvin Chen Resume"
+          className="w-full h-[70dvh] min-h-[560px] sm:h-[860px] border-0 bg-canvas"
+          loading="lazy"
+          allow="autoplay"
+        />
       </section>
 
-      <section aria-labelledby="explore-heading" className="border-t border-line pt-10 space-y-4">
+      <section
+        aria-labelledby="explore-heading"
+        className="border-t border-line pt-10 space-y-4"
+      >
         <h2 id="explore-heading" className="text-heading text-ink">
           Explore More
         </h2>
@@ -93,7 +100,10 @@ export default function Resume() {
               href={href}
               className="group rounded-card border border-line bg-canvas p-4 space-y-1.5 transition-[border-color,background-color,transform] duration-150 ease-out hover:border-line-strong hover:bg-surface active:scale-[0.99]"
             >
-              <Icon className="size-4 text-muted transition-colors duration-150 group-hover:text-ink" aria-hidden="true" />
+              <Icon
+                className="size-4 text-muted transition-colors duration-150 group-hover:text-ink"
+                aria-hidden="true"
+              />
               <h3 className="text-small font-medium text-ink">{title}</h3>
               <p className="text-caption text-muted">{description}</p>
             </Link>

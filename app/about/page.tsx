@@ -1,30 +1,29 @@
 import React from "react";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { FaExternalLinkAlt } from "react-icons/fa";
 import { TechChip } from "../components/tech-chip";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "About Marvin Chen — education, core technologies, and resume.",
+  description: "About Marvin Chen — background, technical skills, and resume.",
 };
 
 const resumeLink =
   "https://drive.google.com/file/d/11IFZPgodvg4nvAYTpNK8aUfzt3xMWazl/view?usp=sharing";
 
-const highlights = [
+const skills = [
   {
-    title: "Education",
-    description:
-      "Computer Science student at Princeton University with focus on AI and software engineering.",
+    name: "Programming",
+    items: ["Python", "Java", "JavaScript", "TypeScript", "C/C++"],
   },
   {
-    title: "Technical Skills",
-    description:
-      "Proficient in Python, Java, JavaScript, and modern web development frameworks.",
+    name: "Machine Learning",
+    items: ["TensorFlow", "PyTorch", "Scikit-learn"],
   },
+  { name: "Web Development", items: ["React", "Next.js", "Node.js"] },
+  { name: "Data Analysis", items: ["Pandas", "NumPy"] },
 ];
-
-const technologies = ["Python", "JavaScript", "React", "TypeScript"];
 
 export default function About() {
   return (
@@ -38,6 +37,16 @@ export default function About() {
       </header>
 
       <section className="max-w-measure space-y-4 text-body text-body animate-reveal-body">
+        <p>
+          I&apos;m a fourth-year{" "}
+          <strong className="font-medium text-ink">Computer Science</strong>{" "}
+          student at{" "}
+          <strong className="font-medium text-ink">Princeton University</strong>{" "}
+          with minors in{" "}
+          <strong className="font-medium text-ink">Finance</strong> and{" "}
+          <strong className="font-medium text-ink">East Asian Studies</strong>,
+          graduating in Spring 2026.
+        </p>
         <p>
           With a strong foundation in programming, I&apos;m always eager to
           learn and apply new technologies. My academic journey has equipped me
@@ -57,37 +66,35 @@ export default function About() {
         </p>
       </section>
 
-      <section aria-labelledby="highlights-heading" className="border-t border-line pt-10">
-        <h2 id="highlights-heading" className="text-heading text-ink mb-6">
-          Focus &amp; Technologies
+      <section aria-labelledby="skills-heading" className="border-t border-line pt-10">
+        <h2 id="skills-heading" className="text-heading text-ink mb-6">
+          Technical Skills
         </h2>
 
         <dl className="divide-y divide-line border-t border-b border-line">
-          {highlights.map((item) => (
+          {skills.map((skill) => (
             <div
-              key={item.title}
-              className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3 sm:gap-4"
+              key={skill.name}
+              className="grid grid-cols-1 gap-2 py-3.5 sm:grid-cols-3 sm:items-center sm:gap-4"
             >
-              <dt className="text-small font-medium text-ink">{item.title}</dt>
-              <dd className="text-small text-body sm:col-span-2">
-                {item.description}
+              <dt className="flex items-center gap-2 text-small font-medium text-ink">
+                <span
+                  className="size-1.5 shrink-0 rounded-full bg-accent/80"
+                  aria-hidden="true"
+                />
+                {skill.name}
+              </dt>
+              <dd className="sm:col-span-2">
+                <ul className="flex flex-wrap gap-1.5">
+                  {skill.items.map((item) => (
+                    <li key={item}>
+                      <TechChip name={item} />
+                    </li>
+                  ))}
+                </ul>
               </dd>
             </div>
           ))}
-          <div className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-3 sm:gap-4 sm:items-center">
-            <dt className="text-small font-medium text-ink">
-              Core Technologies
-            </dt>
-            <dd className="sm:col-span-2">
-              <ul className="flex flex-wrap gap-1.5">
-                {technologies.map((tech) => (
-                  <li key={tech}>
-                    <TechChip name={tech} />
-                  </li>
-                ))}
-              </ul>
-            </dd>
-          </div>
         </dl>
       </section>
 
@@ -109,15 +116,20 @@ export default function About() {
             </p>
           </div>
 
-          <a
-            href={resumeLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary shrink-0"
-          >
-            <FaExternalLinkAlt className="size-3.5" aria-hidden="true" />
-            View Online
-          </a>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <Link href="/resume" className="btn-primary">
+              View Resume
+            </Link>
+            <a
+              href={resumeLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+            >
+              <FaExternalLinkAlt className="size-3.5" aria-hidden="true" />
+              Google Drive
+            </a>
+          </div>
         </div>
       </section>
     </div>

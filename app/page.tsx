@@ -3,16 +3,47 @@ import Link from "next/link";
 import { socialLinks } from "./config";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import ContactForm from "./components/contact-form";
-import { TechChip } from "./components/tech-chip";
 
-const skills = [
-  { name: "Programming", items: ["Python", "Java", "JavaScript", "C/C++"] },
+const selectedExperience = [
   {
-    name: "Machine Learning",
-    items: ["TensorFlow", "PyTorch", "Scikit-learn"],
+    role: "Information Technology Intern",
+    company: "L'Oréal",
+    date: "Jun – Aug 2025",
+    summary: "AMER Retail Omnisales Technology — POS integrations and retail clienteling prototypes.",
   },
-  { name: "Web Development", items: ["React", "Next.js", "Node.js"] },
-  { name: "Data Analysis", items: ["Pandas", "NumPy"] },
+  {
+    role: "CS Undergraduate Course Assistant",
+    company: "Princeton University",
+    date: "Ongoing",
+    summary: "Grading, debugging, and mentoring for Intro CS and Advanced Programming Techniques.",
+  },
+  {
+    role: "Trading System Development Intern",
+    company: "Mirae Asset Securities",
+    date: "Jun – Aug 2024",
+    summary: "C++ critical-path latency optimization for high-frequency trading systems.",
+  },
+];
+
+const selectedProjects = [
+  {
+    title: "Hoagie Mail",
+    category: "Communication System",
+    summary: "Official campus email distribution system serving 5,000+ students.",
+    href: "https://github.com/HoagieClub/mail",
+  },
+  {
+    title: "Pokémon Classifier",
+    category: "Machine Learning",
+    summary: "Multimodal neural network combining image recognition and numerical features.",
+    href: "https://github.com/marvin-chen/cos-independent-work",
+  },
+  {
+    title: "TigerRetail",
+    category: "E-commerce Platform",
+    summary: "Peer-to-peer campus marketplace built with Svelte and TypeScript.",
+    href: "https://github.com/tigerappsorg/tigerretail-2",
+  },
 ];
 
 export default function Page() {
@@ -27,6 +58,22 @@ export default function Page() {
               Computer Science student at Princeton University
             </p>
           </div>
+
+          <p className="text-body text-body">
+            Fourth-year{" "}
+            <strong className="font-medium text-ink">Computer Science</strong>{" "}
+            student at{" "}
+            <strong className="font-medium text-ink">
+              Princeton University
+            </strong>{" "}
+            with minors in{" "}
+            <strong className="font-medium text-ink">Finance</strong> and{" "}
+            <strong className="font-medium text-ink">East Asian Studies</strong>,
+            graduating in Spring 2026.{" "}
+            <Link href="/about" className="link-inline text-small">
+              More about me
+            </Link>
+          </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <a
@@ -48,10 +95,10 @@ export default function Page() {
               GitHub
             </a>
             <Link
-              href="/projects"
+              href="/resume"
               className="inline-flex items-center px-2 py-2 text-small text-muted transition-colors duration-150 hover:text-ink"
             >
-              Projects
+              Resume
             </Link>
           </div>
         </div>
@@ -74,65 +121,78 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Bio */}
-      <section aria-labelledby="about-heading" className="border-t border-line pt-10 animate-reveal-body">
-        <h2 id="about-heading" className="text-heading text-ink mb-5">
-          Background
-        </h2>
-        <div className="max-w-measure space-y-4 text-body text-body">
-          <p>
-            I&apos;m a fourth-year{" "}
-            <strong className="font-medium text-ink">Computer Science</strong>{" "}
-            student at{" "}
-            <strong className="font-medium text-ink">
-              Princeton University
-            </strong>{" "}
-            with minors in{" "}
-            <strong className="font-medium text-ink">Finance</strong> and{" "}
-            <strong className="font-medium text-ink">East Asian Studies</strong>,
-            graduating in Spring 2026.
-          </p>
-          <p>
-            My technical expertise spans programming in Python, Java,
-            JavaScript, and C/C++, with hands-on experience in web development,
-            data analysis, and machine learning applications.
-          </p>
-          <p>
-            I&apos;ve developed several projects involving web applications,
-            machine learning models, and data analysis tools. These experiences
-            have allowed me to apply theoretical knowledge to real-world
-            problems and contribute to open-source communities.
-          </p>
+      {/* Selected Experience */}
+      <section
+        aria-labelledby="selected-experience-heading"
+        className="border-t border-line pt-10 animate-reveal-body"
+      >
+        <div className="mb-5 flex items-baseline justify-between gap-4">
+          <h2 id="selected-experience-heading" className="text-heading text-ink">
+            Experience
+          </h2>
+          <Link href="/experience" className="link-inline text-small">
+            All experience
+          </Link>
         </div>
+
+        <ul className="divide-y divide-line border-t border-b border-line">
+          {selectedExperience.map((item) => (
+            <li key={item.company} className="py-4 space-y-1">
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
+                <p className="text-small text-ink">
+                  <span className="font-medium">{item.role}</span>
+                  <span className="text-muted"> · </span>
+                  <span className="font-medium text-accent">{item.company}</span>
+                </p>
+                <time
+                  className={`shrink-0 font-mono text-caption tabular-nums ${
+                    item.date === "Ongoing" ? "font-medium text-accent" : "text-muted"
+                  }`}
+                >
+                  {item.date}
+                </time>
+              </div>
+              <p className="text-small text-muted">{item.summary}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* Technical Skills */}
-      <section aria-labelledby="skills-heading" className="border-t border-line pt-10">
-        <h2 id="skills-heading" className="text-heading text-ink mb-6">
-          Technical Skills
-        </h2>
-        <dl className="divide-y divide-line border-t border-b border-line">
-          {skills.map((skill) => (
-            <div
-              key={skill.name}
-              className="grid grid-cols-1 gap-2 py-3.5 sm:grid-cols-3 sm:items-center sm:gap-4"
-            >
-              <dt className="flex items-center gap-2 text-small font-medium text-ink">
-                <span className="size-1.5 shrink-0 rounded-full bg-accent/80" aria-hidden="true" />
-                {skill.name}
-              </dt>
-              <dd className="sm:col-span-2">
-                <ul className="flex flex-wrap gap-1.5">
-                  {skill.items.map((item) => (
-                    <li key={item}>
-                      <TechChip name={item} />
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
+      {/* Selected Projects */}
+      <section
+        aria-labelledby="selected-projects-heading"
+        className="border-t border-line pt-10"
+      >
+        <div className="mb-5 flex items-baseline justify-between gap-4">
+          <h2 id="selected-projects-heading" className="text-heading text-ink">
+            Projects
+          </h2>
+          <Link href="/projects" className="link-inline text-small">
+            All projects
+          </Link>
+        </div>
+
+        <ul className="divide-y divide-line border-t border-b border-line">
+          {selectedProjects.map((project) => (
+            <li key={project.title} className="py-4 space-y-1">
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
+                <p className="text-small text-ink">
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-inline font-medium"
+                  >
+                    {project.title}
+                  </a>
+                  <span className="text-muted"> · </span>
+                  <span className="text-meta text-accent">{project.category}</span>
+                </p>
+              </div>
+              <p className="text-small text-muted">{project.summary}</p>
+            </li>
           ))}
-        </dl>
+        </ul>
       </section>
 
       {/* Contact */}
