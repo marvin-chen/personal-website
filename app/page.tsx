@@ -6,43 +6,49 @@ import ContactForm from "./components/contact-form";
 
 const selectedExperience = [
   {
-    role: "Information Technology Intern",
-    company: "L'Oréal",
-    date: "Jun – Aug 2025",
-    summary: "AMER Retail Omnisales Technology — POS integrations and retail clienteling prototypes.",
+    role: "Software Engineer",
+    company: "Color Health",
+    date: "Jul 2026 - Present",
+    summary:
+      "Building internal eligibility tools and data pipelines on the Customer Operations and Platform team in San Francisco.",
   },
   {
-    role: "CS Undergraduate Course Assistant",
-    company: "Princeton University",
-    date: "Ongoing",
-    summary: "Grading, debugging, and mentoring for Intro CS and Advanced Programming Techniques.",
+    role: "Information Technology Intern",
+    company: "L'Oréal",
+    date: "Jun - Aug 2025",
+    summary:
+      "Worked on retail POS integrations and built interactive React clienteling prototypes for Aesop and Kiehl's stores.",
   },
   {
     role: "Trading System Development Intern",
     company: "Mirae Asset Securities",
-    date: "Jun – Aug 2024",
-    summary: "C++ critical-path latency optimization for high-frequency trading systems.",
+    date: "Jun - Aug 2024",
+    summary:
+      "Cut critical-path latency by 15% in a C++ high-frequency trading platform in Seoul.",
   },
 ];
 
 const selectedProjects = [
   {
+    title: "Prior-Auth MCP Agent",
+    category: "AI & Healthcare",
+    summary:
+      "Healthcare prior-authorization agent built with the Anthropic Python SDK, a 4-tool MCP server, and a 25-case Pytest eval suite.",
+    href: "https://github.com/marvin-chen/prior-auth-mcp",
+  },
+  {
+    title: "Little Spectrum",
+    category: "Full-Stack Platform",
+    summary:
+      "Multiplayer platform with 6 games on a shared engine, Supabase Row Level Security, and automated Playwright E2E testing.",
+    href: "https://github.com/marvin-chen/little-spectrum",
+  },
+  {
     title: "Hoagie Mail",
     category: "Communication System",
-    summary: "Official campus email distribution system serving 5,000+ students.",
+    summary:
+      "Official campus email distribution system serving 5,000+ students at Princeton.",
     href: "https://github.com/HoagieClub/mail",
-  },
-  {
-    title: "Pokémon Classifier",
-    category: "Machine Learning",
-    summary: "Multimodal neural network combining image recognition and numerical features.",
-    href: "https://github.com/marvin-chen/cos-independent-work",
-  },
-  {
-    title: "TigerRetail",
-    category: "E-commerce Platform",
-    summary: "Peer-to-peer campus marketplace built with Svelte and TypeScript.",
-    href: "https://github.com/tigerappsorg/tigerretail-2",
   },
 ];
 
@@ -55,21 +61,23 @@ export default function Page() {
           <div className="space-y-2">
             <h1 className="text-title sm:text-display text-ink">Marvin Chen</h1>
             <p className="text-lead text-muted">
-              Computer Science student at Princeton University
+              Software Engineer at Color Health
             </p>
           </div>
 
           <p className="text-body text-body">
-            Fourth-year{" "}
-            <strong className="font-medium text-ink">Computer Science</strong>{" "}
-            student at{" "}
+            I graduated from{" "}
             <strong className="font-medium text-ink">
               Princeton University
             </strong>{" "}
-            with minors in{" "}
+            in May 2026 with a B.S.E. in{" "}
+            <strong className="font-medium text-ink">Computer Science</strong>{" "}
+            and minors in{" "}
             <strong className="font-medium text-ink">Finance</strong> and{" "}
-            <strong className="font-medium text-ink">East Asian Studies</strong>,
-            graduating in Spring 2026.{" "}
+            <strong className="font-medium text-ink">East Asian Studies</strong>.
+            These days I live in San Francisco and work full time on the
+            Customer Operations and Platform team at{" "}
+            <strong className="font-medium text-ink">Color Health</strong>.{" "}
             <Link href="/about" className="link-inline text-small">
               More about me
             </Link>
@@ -146,7 +154,9 @@ export default function Page() {
                 </p>
                 <time
                   className={`shrink-0 font-mono text-caption tabular-nums ${
-                    item.date === "Ongoing" ? "font-medium text-accent" : "text-muted"
+                    item.date.includes("Present")
+                      ? "font-medium text-accent"
+                      : "text-muted"
                   }`}
                 >
                   {item.date}

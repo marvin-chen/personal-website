@@ -6,22 +6,28 @@ import { TechChip } from "../components/tech-chip";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "About Marvin Chen — background, technical skills, and resume.",
+  description: "About Marvin Chen: background, technical skills, and resume.",
 };
 
 const RESUME_PDF_PATH = "/resume.pdf";
 
 const skills = [
   {
-    name: "Programming",
-    items: ["Python", "Java", "JavaScript", "TypeScript", "C/C++"],
+    name: "Languages",
+    items: ["Python", "TypeScript", "JavaScript", "C/C++", "Java", "Go", "HTML/CSS"],
   },
   {
-    name: "Machine Learning",
-    items: ["TensorFlow", "PyTorch", "Scikit-learn"],
+    name: "AI & Machine Learning",
+    items: ["Anthropic SDK", "Claude", "PyTorch", "TensorFlow", "Scikit-learn", "Pydantic"],
   },
-  { name: "Web Development", items: ["React", "Next.js", "Node.js"] },
-  { name: "Data Analysis", items: ["Pandas", "NumPy"] },
+  {
+    name: "Frameworks & Data",
+    items: ["Next.js", "React", "FastAPI", "Flask", "Node.js", "Supabase", "PostgreSQL", "Pandas", "NumPy"],
+  },
+  {
+    name: "Tools & Cloud",
+    items: ["AWS", "Docker", "Git", "Pytest"],
+  },
 ];
 
 export default function About() {
@@ -30,38 +36,36 @@ export default function About() {
       <header className="max-w-measure space-y-2 animate-reveal-lead">
         <h1 className="text-title text-ink">About Me</h1>
         <p className="text-lead text-muted">
-          I&apos;m Marvin. My passion lies in leveraging technology to solve
-          complex problems and create innovative solutions.
+          Hi, I&apos;m Marvin. I love building thoughtful software that makes
+          everyday workflows simpler and faster.
         </p>
       </header>
 
       <section className="max-w-measure space-y-4 text-body text-body animate-reveal-body">
         <p>
-          I&apos;m a fourth-year{" "}
-          <strong className="font-medium text-ink">Computer Science</strong>{" "}
-          student at{" "}
+          I graduated from{" "}
           <strong className="font-medium text-ink">Princeton University</strong>{" "}
-          with minors in{" "}
-          <strong className="font-medium text-ink">Finance</strong> and{" "}
-          <strong className="font-medium text-ink">East Asian Studies</strong>,
-          graduating in Spring 2026.
+          in May 2026 with a B.S.E. in{" "}
+          <strong className="font-medium text-ink">Computer Science</strong> and
+          minors in <strong className="font-medium text-ink">Finance</strong>{" "}
+          and{" "}
+          <strong className="font-medium text-ink">East Asian Studies</strong>.
+          While at Princeton, I studied machine learning, natural language
+          processing, distributed systems, and computer networks, and spent
+          nearly three years mentoring students as an undergraduate course
+          assistant.
         </p>
         <p>
-          With a strong foundation in programming, I&apos;m always eager to
-          learn and apply new technologies. My academic journey has equipped me
-          with skills in machine learning, data analysis, and software
-          development.
+          After graduating, I moved to San Francisco and joined{" "}
+          <strong className="font-medium text-ink">Color Health</strong> full
+          time as a Software Engineer on the Customer Operations and Platform
+          team. I work on internal tools, data pipelines, and developer
+          workflows that help our operations teams scale smoothly.
         </p>
         <p>
-          Beyond academics, I enjoy contributing to open-source projects,
-          reading up on the latest tech trends, and engaging with the tech
-          community. I believe in the power of collaboration and continuous
-          learning to drive innovation.
-        </p>
-        <p>
-          I&apos;m passionate about creating impactful solutions that bridge the
-          gap between technology and real-world problems, particularly in areas
-          like AI, web development, and data science.
+          Outside of work, I enjoy tinkering with AI agents and side projects,
+          contributing to open source, and keeping up with what&apos;s happening
+          across LLMs, developer tools, and full-stack engineering.
         </p>
       </section>
 
@@ -108,10 +112,10 @@ export default function About() {
               Resume
             </h2>
             <p className="text-small text-body">
-              Complete overview of experience, education, and qualifications.
+              A full overview of my experience, education, and projects.
             </p>
             <p className="text-caption text-muted">
-              Last updated: October 2025
+              Last updated: December 2026
             </p>
           </div>
 

@@ -24,7 +24,7 @@ export default function ContactForm() {
   >("idle");
 
   const contactEmail =
-    process.env.NEXT_PUBLIC_CONTACT_EMAIL || "marvinchen@princeton.edu";
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL || "chenmarvin838@gmail.com";
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -137,9 +137,8 @@ export default function ContactForm() {
           Get in Touch
         </h2>
         <p className="text-small text-muted">
-          I&apos;m always interested in discussing new opportunities,
-          collaborations, or chatting about technology. Prefer email? Reach me
-          at{" "}
+          Always happy to chat about new ideas, collaborations, or just say hi.
+          Prefer email? Reach me at{" "}
           <a href={`mailto:${contactEmail}`} className="link-inline">
             {contactEmail}
           </a>

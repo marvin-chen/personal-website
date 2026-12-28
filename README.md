@@ -1,6 +1,6 @@
-# Marvin Chen — Personal Website
+# Marvin Chen's Personal Website
 
-Personal website of Marvin Chen, Computer Science student at Princeton University. Built with Next.js, TypeScript, Tailwind CSS, and Geist.
+Personal website of Marvin Chen, Software Engineer at Color Health (Princeton University Computer Science '26). Built with Next.js, TypeScript, Tailwind CSS, and Geist.
 
 ## Local Development
 
@@ -24,6 +24,6 @@ Visual tokens, typography scale, and layout guardrails are documented in [DESIGN
 
 ## Contact
 
-- Email: marvinchen@princeton.edu
-- LinkedIn: [Marvin Chen](https://www.linkedin.com/in/marvin-chen-242374218)
+- Email: chenmarvin838@gmail.com
+- LinkedIn: [Marvin Chen](https://www.linkedin.com/in/chen-marvin/)
 - GitHub: [marvin-chen](https://github.com/marvin-chen)
