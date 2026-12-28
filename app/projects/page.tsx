@@ -16,7 +16,7 @@ const projects = [
     title: "Prior-Auth MCP Agent",
     date: "Dec 2026 - Present",
     description:
-      "A healthcare prior-authorization agent built with the Anthropic Python SDK and a 4-tool Python MCP server that cross-checks clinical notes against CMS coverage policies and ICD-10 codes. Enforces strict Pydantic outputs, deterministic citation verification, pre-flight PHI scrubbing, and prompt caching (62.9% lower input-token cost), backed by a 25-case Pytest eval suite.",
+      "A healthcare prior-authorization agent that cross-checks clinical notes against CMS coverage policies and ICD-10 codes.",
     techStack: ["Python", "Anthropic SDK", "Pydantic", "Pytest"],
     github: "https://github.com/marvin-chen/prior-auth-mcp",
     category: "AI & Healthcare",
@@ -25,7 +25,7 @@ const projects = [
     title: "Little Spectrum",
     date: "Oct 2026 - Present",
     description:
-      "A full-stack multiplayer platform running 6 games on a shared engine for 30+ active users, with Supabase Row Level Security, SECURITY DEFINER functions, and signed-URL photo privacy. Built around a spec-driven agentic workflow with 3-tier CI covering unit tests, Postgres policy tests, and end-to-end suites.",
+      "A full-stack multiplayer platform running six games on a shared engine.",
     techStack: ["TypeScript", "Next.js", "Supabase", "PostgreSQL"],
     github: "https://github.com/marvin-chen/little-spectrum",
     category: "Full-Stack Platform",
@@ -43,6 +43,7 @@ const projects = [
       "Jinja2",
       "Docker",
     ],
+    github: "https://github.com/ep1401/Signable",
     category: "Web Application",
   },
   {

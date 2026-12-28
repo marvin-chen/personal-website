@@ -14,7 +14,7 @@ const experiences = [
     title: "Software Engineer",
     company: "Color Health",
     date: "Jul 2026 - Present",
-    type: "Customer Operations & Platform, San Francisco",
+    type: "Customer Operations, San Francisco",
     description:
       "Owned an internal eligibility configuration tool from design to launch, cutting account setup time by 90% (10 minutes to under 1 minute) as enterprise accounts grew from 50+ to 150+. Designed a preprocessing pipeline to split multi-client health plan eligibility files into isolated feeds, removing ingestion routing errors, and built custom Claude Code Skills for automated diff analysis and same-day PR reviews.",
     techStack: ["Python", "TypeScript", "React", "PostgreSQL", "Claude"],

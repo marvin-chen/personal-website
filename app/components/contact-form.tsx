@@ -23,8 +23,7 @@ export default function ContactForm() {
     "idle" | "success" | "error"
   >("idle");
 
-  const contactEmail =
-    process.env.NEXT_PUBLIC_CONTACT_EMAIL || "chenmarvin838@gmail.com";
+  const contactEmail = "mc2971@alumni.princeton.edu";
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>

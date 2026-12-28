@@ -54,8 +54,7 @@ const extracurriculars = [
 
 const stats = [
   { value: "6+", label: "Organizations" },
-  { value: "200%", label: "Club Growth" },
-  { value: "100+", label: "Students Impacted" },
+  { value: "200+", label: "Students Impacted" },
 ];
 
 export default function Extracurriculars() {
@@ -69,7 +68,7 @@ export default function Extracurriculars() {
         </p>
       </header>
 
-      <dl className="grid grid-cols-3 divide-x divide-line rounded-card border border-line bg-surface animate-reveal-support">
+      <dl className="grid grid-cols-2 divide-x divide-line rounded-card border border-line bg-surface animate-reveal-support">
         {stats.map((stat) => (
           <div key={stat.label} className="px-4 py-4 sm:px-6">
             <dt className="text-caption text-muted">{stat.label}</dt>

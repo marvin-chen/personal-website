@@ -10,7 +10,7 @@ const selectedExperience = [
     company: "Color Health",
     date: "Jul 2026 - Present",
     summary:
-      "Building internal eligibility tools and data pipelines on the Customer Operations and Platform team in San Francisco.",
+      "Building internal eligibility tools and data pipelines for the Customer Operations team in San Francisco.",
   },
   {
     role: "Information Technology Intern",
@@ -33,14 +33,14 @@ const selectedProjects = [
     title: "Prior-Auth MCP Agent",
     category: "AI & Healthcare",
     summary:
-      "Healthcare prior-authorization agent built with the Anthropic Python SDK, a 4-tool MCP server, and a 25-case Pytest eval suite.",
+      "Healthcare prior-authorization agent cross-checking clinical notes against CMS coverage policies.",
     href: "https://github.com/marvin-chen/prior-auth-mcp",
   },
   {
     title: "Little Spectrum",
     category: "Full-Stack Platform",
     summary:
-      "Multiplayer platform with 6 games on a shared engine, Supabase Row Level Security, and automated Playwright E2E testing.",
+      "Full-stack multiplayer web platform running six games on a shared engine.",
     href: "https://github.com/marvin-chen/little-spectrum",
   },
   {
@@ -75,8 +75,8 @@ export default function Page() {
             and minors in{" "}
             <strong className="font-medium text-ink">Finance</strong> and{" "}
             <strong className="font-medium text-ink">East Asian Studies</strong>.
-            These days I live in San Francisco and work full time on the
-            Customer Operations and Platform team at{" "}
+            These days I live in San Francisco and work full time as a software
+            engineer at{" "}
             <strong className="font-medium text-ink">Color Health</strong>.{" "}
             <Link href="/about" className="link-inline text-small">
               More about me

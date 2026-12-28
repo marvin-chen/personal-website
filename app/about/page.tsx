@@ -26,7 +26,7 @@ const skills = [
   },
   {
     name: "Tools & Cloud",
-    items: ["AWS", "Docker", "Git", "Pytest"],
+    items: ["AWS", "Docker", "Kubernetes", "Git", "Pytest"],
   },
 ];
 
@@ -43,24 +43,11 @@ export default function About() {
 
       <section className="max-w-measure space-y-4 text-body text-body animate-reveal-body">
         <p>
-          I graduated from{" "}
-          <strong className="font-medium text-ink">Princeton University</strong>{" "}
-          in May 2026 with a B.S.E. in{" "}
-          <strong className="font-medium text-ink">Computer Science</strong> and
-          minors in <strong className="font-medium text-ink">Finance</strong>{" "}
-          and{" "}
-          <strong className="font-medium text-ink">East Asian Studies</strong>.
-          While at Princeton, I studied machine learning, natural language
-          processing, distributed systems, and computer networks, and spent
-          nearly three years mentoring students as an undergraduate course
-          assistant.
-        </p>
-        <p>
           After graduating, I moved to San Francisco and joined{" "}
           <strong className="font-medium text-ink">Color Health</strong> full
-          time as a Software Engineer on the Customer Operations and Platform
-          team. I work on internal tools, data pipelines, and developer
-          workflows that help our operations teams scale smoothly.
+          time as a Software Engineer on the Customer Operations team. I work on
+          internal tools, data pipelines, and developer workflows that help our
+          operations teams scale smoothly.
         </p>
         <p>
           Outside of work, I enjoy tinkering with AI agents and side projects,

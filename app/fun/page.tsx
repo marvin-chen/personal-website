@@ -33,6 +33,11 @@ const funFacts = [
     description:
       "In my free time, I enjoy reading tech blog posts about the latest trends in AI and machine learning. I got to see Dr. Fei-Fei Li in person at a tech talk, who inspired my interest in AI after reading her book 'The Worlds I See'.",
   },
+  {
+    title: "Traveler",
+    description:
+      "I've been to 19 states and 9 countries and counting. Always hoping to travel more for good food, good times, and good pics.",
+  },
 ];
 
 export default function Fun() {

@@ -17,6 +17,7 @@ import {
   SiHtml5,
   SiJavascript,
   SiJinja,
+  SiKubernetes,
   SiNextdotjs,
   SiNodedotjs,
   SiNumpy,
@@ -74,6 +75,7 @@ const brandLogos: Record<string, BrandLogo> = {
   Flask: { icon: SiFlask, colorClass: "text-ink" },
   Jinja2: { icon: SiJinja, colorClass: "text-[#B41717] dark:text-[#F87171]" },
   Docker: { icon: SiDocker, colorClass: "text-[#2496ED] dark:text-[#38BDF8]" },
+  Kubernetes: { icon: SiKubernetes, colorClass: "text-[#326CE5] dark:text-[#60A5FA]" },
   Svelte: { icon: SiSvelte, colorClass: "text-[#FF3E00] dark:text-[#FF6A3D]" },
   Go: { icon: SiGo, colorClass: "text-[#00ADD8] dark:text-[#38BDF8]" },
 };
