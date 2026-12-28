@@ -17,15 +17,15 @@ export function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="border-b border-line py-5">
+    <header className="border-b border-line py-4">
       <nav
         aria-label="Primary"
-        className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+        className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
       >
         <div className="flex items-center justify-between">
           <Link
             href="/"
-            className="text-small font-semibold tracking-tight text-ink"
+            className="text-small font-semibold tracking-tight text-ink transition-opacity duration-150 hover:opacity-75"
           >
             {metaData.name}
           </Link>
@@ -42,15 +42,17 @@ export function Navbar() {
                 key={path}
                 href={path}
                 aria-current={isActive ? "page" : undefined}
-                className={`text-small ${
-                  isActive ? "font-medium text-ink" : "text-muted hover:text-ink"
+                className={`relative py-1 text-small transition-colors duration-150 ${
+                  isActive
+                    ? "font-medium text-ink after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:rounded-full after:bg-accent"
+                    : "text-muted hover:text-ink"
                 }`}
               >
                 {name}
               </Link>
             );
           })}
-          <div className="hidden sm:flex sm:items-center sm:pl-2 sm:border-l sm:border-line">
+          <div className="hidden sm:flex sm:items-center sm:pl-3 sm:border-l sm:border-line">
             <ThemeSwitch />
           </div>
         </div>

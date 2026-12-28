@@ -75,7 +75,7 @@ export default function Projects() {
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center gap-1.5 text-small font-medium text-ink underline decoration-line-strong underline-offset-[3px] hover:decoration-accent"
+                  className="link-inline inline-flex shrink-0 items-center gap-1.5 text-small font-medium"
                 >
                   <FaGithub className="size-3.5" aria-hidden="true" />
                   Source
@@ -109,7 +109,7 @@ export default function Projects() {
           href={socialLinks.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-control border border-line-strong bg-canvas px-4 py-2 text-small font-medium text-ink"
+          className="btn-secondary"
         >
           <FaGithub className="size-4" aria-hidden="true" />
           Explore More on GitHub

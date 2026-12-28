@@ -63,7 +63,7 @@ export default function Resume() {
             href={resumeLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-control bg-ink px-4 py-2 text-small font-medium text-canvas"
+            className="btn-primary"
           >
             <FaExternalLinkAlt className="size-3.5" aria-hidden="true" />
             View Resume Online
@@ -72,7 +72,7 @@ export default function Resume() {
             href={resumeLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-control border border-line-strong bg-canvas px-4 py-2 text-small font-medium text-ink"
+            className="btn-secondary"
           >
             <FaDownload className="size-3.5" aria-hidden="true" />
             Download PDF
@@ -91,9 +91,9 @@ export default function Resume() {
             <Link
               key={href}
               href={href}
-              className="rounded-card border border-line bg-canvas p-4 space-y-1.5"
+              className="group rounded-card border border-line bg-canvas p-4 space-y-1.5 transition-[border-color,background-color,transform] duration-150 ease-out hover:border-line-strong hover:bg-surface active:scale-[0.99]"
             >
-              <Icon className="size-4 text-muted" aria-hidden="true" />
+              <Icon className="size-4 text-muted transition-colors duration-150 group-hover:text-ink" aria-hidden="true" />
               <h3 className="text-small font-medium text-ink">{title}</h3>
               <p className="text-caption text-muted">{description}</p>
             </Link>

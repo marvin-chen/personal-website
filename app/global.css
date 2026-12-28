@@ -90,7 +90,9 @@
   body {
     @apply bg-canvas text-ink font-sans text-body;
     font-feature-settings: "ss01", "cv11";
+    font-optical-sizing: auto;
     text-rendering: optimizeLegibility;
+    caret-color: rgb(var(--accent));
   }
 
   h1,
@@ -231,6 +233,82 @@ table {
 
 .title {
   text-wrap: balance;
+}
+
+/* ── Interactive controls (tactile polish) ──────────────────── */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-control bg-ink px-4 py-2 text-small font-medium text-canvas select-none;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1px 2px rgb(0 0 0 / 0.06);
+    transition: transform 120ms var(--ease-out), opacity 150ms ease;
+  }
+
+  .dark .btn-primary {
+    box-shadow: inset 0 1px 0 rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.25);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover:not(:disabled) {
+      opacity: 0.88;
+    }
+  }
+
+  .btn-primary:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .btn-primary:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-control border border-line-strong bg-canvas px-4 py-2 text-small font-medium text-ink select-none;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.03);
+    transition: transform 120ms var(--ease-out), background-color 150ms ease, border-color 150ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-secondary:hover:not(:disabled) {
+      @apply bg-surface-2 border-muted/40;
+    }
+  }
+
+  .btn-secondary:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .btn-secondary:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  .input-field {
+    @apply w-full rounded-control border border-line-strong bg-canvas px-3 py-2 text-small text-ink placeholder:text-muted;
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.02);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .input-field:hover:not(:focus) {
+      @apply border-muted/50;
+    }
+  }
+
+  .input-field:focus {
+    outline: none;
+    border-color: rgb(var(--accent));
+    box-shadow: 0 0 0 3px rgb(var(--accent) / 0.16);
+  }
+
+  .link-inline {
+    @apply text-ink underline decoration-line-strong underline-offset-[3px] decoration-[0.08em];
+    transition: color 150ms ease, text-decoration-color 150ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .link-inline:hover {
+      @apply decoration-accent text-ink;
+    }
+  }
 }
 
 /* ── Browser chrome ─────────────────────────────────────────── */

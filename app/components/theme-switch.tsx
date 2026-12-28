@@ -1,4 +1,5 @@
 "use client";
+
 import * as React from "react";
 import { useTheme } from "next-themes";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
@@ -19,41 +20,44 @@ export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
 }
 
 export const ThemeSwitch: React.FC = () => {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
     setMounted(true);
   }, []);
 
+  const isDark = resolvedTheme === "dark";
+
   const toggleTheme = () => {
-    if (theme === 'light') {
-      setTheme('dark');
-    } else {
-      setTheme('light');
-    }
+    setTheme(isDark ? "light" : "dark");
   };
 
   if (!mounted) {
     return (
-      <FaCircleHalfStroke
-        className="h-[14px] w-[14px] text-[#1c1c1c]"
+      <span
+        className="inline-flex size-8 items-center justify-center rounded-control text-muted"
         aria-hidden="true"
-      />
+      >
+        <FaCircleHalfStroke className="size-3.5" />
+      </span>
     );
   }
 
   return (
     <button
       id="theme-toggle"
-      aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+      type="button"
+      aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+      title={`Switch to ${isDark ? "light" : "dark"} mode`}
       onClick={toggleTheme}
-      className="flex items-center justify-center transition-all duration-300 hover:opacity-90 hover:scale-110 active:scale-95"
+      className="inline-flex size-8 items-center justify-center rounded-control border border-transparent text-muted transition-[color,background-color,border-color,transform] duration-150 ease-out hover:border-line hover:bg-surface-2 hover:text-ink active:scale-[0.95]"
     >
       <FaCircleHalfStroke
-        className={`h-[14px] w-[14px] transition-colors duration-300 ${
-          theme === "dark" ? "text-[#D4D4D4]" : "text-[#1c1c1c]"
+        className={`size-3.5 transition-transform duration-200 ease-out ${
+          isDark ? "rotate-180" : "rotate-0"
         }`}
+        aria-hidden="true"
       />
     </button>
   );

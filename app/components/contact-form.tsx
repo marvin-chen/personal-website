@@ -94,7 +94,7 @@ export default function ContactForm() {
         <button
           type="button"
           onClick={() => setSubmitStatus("idle")}
-          className="rounded-control border border-line-strong bg-canvas px-4 py-2 text-small font-medium text-ink"
+          className="btn-secondary"
         >
           Send another message
         </button>
@@ -112,10 +112,7 @@ export default function ContactForm() {
           I&apos;m always interested in discussing new opportunities,
           collaborations, or chatting about technology. Prefer email? Reach me
           at{" "}
-          <a
-            href={`mailto:${contactEmail}`}
-            className="text-ink underline decoration-line-strong underline-offset-[3px] hover:decoration-accent"
-          >
+          <a href={`mailto:${contactEmail}`} className="link-inline">
             {contactEmail}
           </a>
           .
@@ -141,7 +138,7 @@ export default function ContactForm() {
               value={formData.name}
               onChange={handleChange}
               required
-              className="w-full rounded-control border border-line-strong bg-canvas px-3 py-2 text-small text-ink placeholder:text-muted"
+              className="input-field"
               placeholder="Your full name"
             />
           </div>
@@ -160,7 +157,7 @@ export default function ContactForm() {
               value={formData.email}
               onChange={handleChange}
               required
-              className="w-full rounded-control border border-line-strong bg-canvas px-3 py-2 text-small text-ink placeholder:text-muted"
+              className="input-field"
               placeholder="your.email@example.com"
             />
           </div>
@@ -199,7 +196,7 @@ export default function ContactForm() {
             onChange={handleChange}
             required
             rows={5}
-            className="w-full rounded-control border border-line-strong bg-canvas px-3 py-2 text-small text-ink placeholder:text-muted resize-y"
+              className="input-field resize-y"
             placeholder="Tell me about your project, idea, or just say hello."
           />
         </div>
@@ -208,7 +205,7 @@ export default function ContactForm() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex items-center gap-2 rounded-control bg-ink px-4 py-2 text-small font-medium text-canvas disabled:opacity-50 disabled:cursor-not-allowed"
+            className="btn-primary"
           >
             <FaPaperPlane className="size-3.5" aria-hidden="true" />
             {isSubmitting ? "Sending..." : "Send Message"}

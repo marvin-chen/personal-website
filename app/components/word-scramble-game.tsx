@@ -124,7 +124,7 @@ export default function WordScrambleGame() {
           <button
             type="button"
             onClick={initializeGame}
-            className="shrink-0 rounded-control bg-ink px-4 py-2 text-small font-medium text-canvas self-start"
+            className="btn-primary shrink-0 self-start"
           >
             Start Game
           </button>
@@ -142,7 +142,7 @@ export default function WordScrambleGame() {
             <button
               type="button"
               onClick={initializeGame}
-              className="inline-flex items-center gap-1.5 rounded-control border border-line-strong bg-canvas px-2.5 py-1 text-caption font-medium text-ink"
+              className="btn-secondary px-2.5 py-1 text-caption"
             >
               <FaRedo className="size-3" aria-hidden="true" />
               Reset
@@ -205,7 +205,7 @@ export default function WordScrambleGame() {
                   onKeyDown={handleKeyDown}
                   placeholder="Type your answer..."
                   aria-label="Your guess"
-                  className="flex-1 rounded-control border border-line-strong bg-canvas px-3 py-2 text-small text-ink placeholder:text-muted"
+                  className="input-field flex-1"
                   autoFocus
                 />
                 <div className="flex items-center gap-2">
@@ -213,7 +213,7 @@ export default function WordScrambleGame() {
                     type="button"
                     onClick={checkAnswer}
                     disabled={!userGuess.trim()}
-                    className="rounded-control bg-ink px-4 py-2 text-small font-medium text-canvas disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="btn-primary"
                   >
                     Check
                   </button>
@@ -221,7 +221,7 @@ export default function WordScrambleGame() {
                     <button
                       type="button"
                       onClick={() => setShowHint(true)}
-                      className="rounded-control border border-line-strong bg-canvas px-3 py-2 text-small font-medium text-ink"
+                      className="btn-secondary px-3"
                     >
                       Hint
                     </button>
@@ -229,7 +229,7 @@ export default function WordScrambleGame() {
                   <button
                     type="button"
                     onClick={skipWord}
-                    className="rounded-control border border-line bg-canvas px-3 py-2 text-small text-muted hover:text-ink"
+                    className="rounded-control border border-line bg-canvas px-3 py-2 text-small text-muted transition-colors duration-150 hover:border-line-strong hover:text-ink active:scale-[0.97]"
                   >
                     Skip
                   </button>

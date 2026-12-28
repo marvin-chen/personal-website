@@ -24,13 +24,13 @@ export default function Footer() {
             href={socialLinks.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-ink hover:text-accent"
+            className="text-ink transition-colors duration-150 hover:text-accent"
           >
             {metaData.name}
           </a>
         </p>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-1.5">
           {links.map(({ href, label, icon: Icon }) => (
             <a
               key={label}
@@ -38,7 +38,8 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}
-              className="text-muted hover:text-ink"
+              title={label}
+              className="inline-flex size-8 items-center justify-center rounded-control text-muted transition-[color,background-color,transform] duration-150 ease-out hover:bg-surface-2 hover:text-ink active:scale-[0.95]"
             >
               <Icon className="size-4" aria-hidden="true" />
             </a>

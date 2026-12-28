@@ -8,10 +8,7 @@ export default function NotFound() {
         The page you&apos;re looking for doesn&apos;t exist or has been moved.
       </p>
       <div className="pt-2">
-        <Link
-          href="/"
-          className="inline-flex items-center rounded-control border border-line-strong bg-canvas px-4 py-2 text-small font-medium text-ink"
-        >
+        <Link href="/" className="btn-secondary">
           Back to home
         </Link>
       </div>

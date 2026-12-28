@@ -115,7 +115,7 @@ export default function About() {
             href={resumeLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-control bg-ink px-4 py-2 text-small font-medium text-canvas"
+            className="btn-primary shrink-0"
           >
             <FaExternalLinkAlt className="size-3.5" aria-hidden="true" />
             View Online

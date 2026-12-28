@@ -98,16 +98,10 @@ export default function Experience() {
           opportunities.
         </p>
         <div className="flex flex-wrap items-center gap-3">
-          <Link
-            href="/about#resume"
-            className="inline-flex items-center rounded-control bg-ink px-4 py-2 text-small font-medium text-canvas"
-          >
+          <Link href="/about#resume" className="btn-primary">
             View Full Resume
           </Link>
-          <Link
-            href="/projects"
-            className="inline-flex items-center rounded-control border border-line-strong bg-canvas px-4 py-2 text-small font-medium text-ink"
-          >
+          <Link href="/projects" className="btn-secondary">
             See Projects
           </Link>
         </div>

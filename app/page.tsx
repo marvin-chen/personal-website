@@ -29,7 +29,7 @@ export default function Page() {
               href={socialLinks.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-control bg-ink px-4 py-2 text-small font-medium text-canvas"
+              className="btn-primary"
             >
               <FaLinkedin className="size-4" aria-hidden="true" />
               LinkedIn
@@ -38,14 +38,14 @@ export default function Page() {
               href={socialLinks.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-control border border-line-strong bg-canvas px-4 py-2 text-small font-medium text-ink"
+              className="btn-secondary"
             >
               <FaGithub className="size-4" aria-hidden="true" />
               GitHub
             </a>
             <Link
               href="/projects"
-              className="inline-flex items-center px-2 py-2 text-small text-muted hover:text-ink"
+              className="inline-flex items-center px-2 py-2 text-small text-muted transition-colors duration-150 hover:text-ink"
             >
               Projects
             </Link>
@@ -53,14 +53,20 @@ export default function Page() {
         </div>
 
         <div className="shrink-0">
-          <Image
-            src="/Headshot.jpg"
-            alt="Marvin Chen"
-            width={112}
-            height={112}
-            priority
-            className="size-24 sm:size-28 rounded-card border border-line object-cover"
-          />
+          <div className="relative overflow-hidden rounded-card size-24 sm:size-28">
+            <Image
+              src="/Headshot.jpg"
+              alt="Marvin Chen"
+              width={112}
+              height={112}
+              priority
+              className="size-full object-cover"
+            />
+            <span
+              className="pointer-events-none absolute inset-0 rounded-card ring-1 ring-inset ring-ink/10"
+              aria-hidden="true"
+            />
+          </div>
         </div>
       </section>
 
