@@ -152,7 +152,7 @@ export default function WordScrambleGame() {
       </div>
 
       {gameComplete && (
-        <div className="rounded-control border border-success/30 bg-success/5 p-5 space-y-1">
+        <div className="rounded-control border border-success/30 bg-success/5 p-5 space-y-1 animate-state-in">
           <p className="text-body font-semibold text-ink">
             Game Complete — {score}/5
           </p>
@@ -167,7 +167,7 @@ export default function WordScrambleGame() {
       {gameStarted && !gameComplete && currentWord && (
         <div className="space-y-4">
           {isCorrect ? (
-            <div className="rounded-control border border-success/30 bg-success/5 p-5">
+            <div className="rounded-control border border-success/30 bg-success/5 p-5 animate-state-in">
               <p className="text-small font-medium text-success">Correct</p>
               <p className="mt-1 font-mono text-heading text-ink">
                 {currentWord.word}
@@ -185,7 +185,7 @@ export default function WordScrambleGame() {
               </div>
 
               {showHint && (
-                <div className="flex items-start gap-2 rounded-control border border-line bg-canvas px-3.5 py-2.5 text-small text-body">
+                <div className="flex items-start gap-2 rounded-control border border-line bg-canvas px-3.5 py-2.5 text-small text-body animate-state-in">
                   <FaLightbulb
                     className="mt-0.5 size-3.5 shrink-0 text-accent"
                     aria-hidden="true"

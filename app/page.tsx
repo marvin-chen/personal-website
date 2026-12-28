@@ -16,7 +16,7 @@ export default function Page() {
     <div className="space-y-16">
       {/* Hero */}
       <section className="flex flex-col-reverse gap-8 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0 max-w-measure space-y-5">
+        <div className="min-w-0 max-w-measure space-y-5 animate-reveal-lead">
           <div className="space-y-2">
             <h1 className="text-title sm:text-display text-ink">Marvin Chen</h1>
             <p className="text-lead text-muted">
@@ -52,7 +52,7 @@ export default function Page() {
           </div>
         </div>
 
-        <div className="shrink-0">
+        <div className="shrink-0 animate-reveal-support">
           <div className="relative overflow-hidden rounded-card size-24 sm:size-28">
             <Image
               src="/Headshot.jpg"
@@ -71,7 +71,7 @@ export default function Page() {
       </section>
 
       {/* Bio */}
-      <section aria-labelledby="about-heading" className="border-t border-line pt-10">
+      <section aria-labelledby="about-heading" className="border-t border-line pt-10 animate-reveal-body">
         <h2 id="about-heading" className="text-heading text-ink mb-5">
           Background
         </h2>

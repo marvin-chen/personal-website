@@ -41,7 +41,7 @@ const quickLinks = [
 export default function Resume() {
   return (
     <div className="space-y-12">
-      <header className="max-w-measure space-y-2">
+      <header className="max-w-measure space-y-2 animate-reveal-lead">
         <h1 className="text-title text-ink">Resume</h1>
         <p className="text-body text-muted">
           Download or view my complete professional resume with detailed
@@ -49,7 +49,7 @@ export default function Resume() {
         </p>
       </header>
 
-      <section className="rounded-card border border-line bg-surface p-6 sm:p-8 space-y-5">
+      <section className="rounded-card border border-line bg-surface p-6 sm:p-8 space-y-5 animate-reveal-support">
         <div className="space-y-1.5">
           <h2 className="text-heading text-ink">Marvin Chen — Resume</h2>
           <p className="max-w-measure text-small text-body">

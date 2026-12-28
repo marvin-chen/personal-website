@@ -61,50 +61,25 @@ module.exports = {
         "in-out": "var(--ease-in-out)",
       },
 
-      // Motion keyframes are untouched in this phase (audited in Phase 4).
       keyframes: {
-        "fade-in-up": {
-          "0%": { opacity: "0", transform: "translateY(5px)" },
+        "reveal-up": {
+          "0%": { opacity: "0", transform: "translateY(6px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
-        "glow-pulse": {
-          "0%, 100%": { boxShadow: "0 0 5px currentColor, 0 0 10px currentColor, 0 0 15px currentColor" },
-          "50%": { boxShadow: "0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor" },
+        "reveal-fade": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
         },
-        "neon-flicker": {
-          "0%, 100%": { opacity: "1" },
-          "1%, 3%, 5%, 7%": { opacity: "0.8" },
-          "2%, 4%, 6%": { opacity: "1" },
-        },
-        float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-10px)" },
-        },
-        "slide-in-right": {
-          "0%": { opacity: "0", transform: "translateX(100px)" },
-          "100%": { opacity: "1", transform: "translateX(0)" },
-        },
-        "bounce-in": {
-          "0%": { opacity: "0", transform: "scale(0.3)" },
-          "50%": { opacity: "1", transform: "scale(1.05)" },
-          "70%": { transform: "scale(0.9)" },
+        "state-in": {
+          "0%": { opacity: "0", transform: "scale(0.98)" },
           "100%": { opacity: "1", transform: "scale(1)" },
-        },
-        "text-shimmer": {
-          "0%": { backgroundPosition: "0% 50%" },
-          "50%": { backgroundPosition: "100% 50%" },
-          "100%": { backgroundPosition: "0% 50%" },
         },
       },
       animation: {
-        "fade-in-up": "fade-in-up 0.2s ease-out forwards",
-        "glow-pulse": "glow-pulse 2s ease-in-out infinite",
-        "neon-flicker": "neon-flicker 1.5s infinite linear",
-        float: "float 3s ease-in-out infinite",
-        "slide-in-right": "slide-in-right 0.3s ease-out forwards",
-        "bounce-in": "bounce-in 0.3s ease-out forwards",
-        "text-shimmer": "text-shimmer 2s linear infinite",
-        "spin-slow": "spin 3s linear infinite",
+        "reveal-lead": "reveal-up 360ms var(--ease-out) both",
+        "reveal-support": "reveal-up 320ms var(--ease-out) 60ms both",
+        "reveal-body": "reveal-fade 280ms var(--ease-out) 110ms both",
+        "state-in": "state-in 180ms var(--ease-out) both",
       },
 
       typography: {

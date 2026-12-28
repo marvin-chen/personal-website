@@ -54,7 +54,7 @@ const projects = [
 export default function Projects() {
   return (
     <div className="space-y-12">
-      <header className="max-w-measure space-y-2">
+      <header className="max-w-measure space-y-2 animate-reveal-lead">
         <h1 className="text-title text-ink">Projects</h1>
         <p className="text-body text-muted">
           A showcase of my technical work spanning web development, machine
@@ -62,7 +62,7 @@ export default function Projects() {
         </p>
       </header>
 
-      <ul className="divide-y divide-line border-t border-b border-line">
+      <ul className="divide-y divide-line border-t border-b border-line animate-reveal-body">
         {projects.map((project) => (
           <li key={project.title} className="py-7 space-y-3">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">

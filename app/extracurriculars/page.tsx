@@ -61,7 +61,7 @@ const stats = [
 export default function Extracurriculars() {
   return (
     <div className="space-y-12">
-      <header className="max-w-measure space-y-2">
+      <header className="max-w-measure space-y-2 animate-reveal-lead">
         <h1 className="text-title text-ink">Extracurricular Activities</h1>
         <p className="text-body text-muted">
           Campus involvement and leadership experiences that have shaped my
@@ -69,7 +69,7 @@ export default function Extracurriculars() {
         </p>
       </header>
 
-      <dl className="grid grid-cols-3 divide-x divide-line rounded-card border border-line bg-surface">
+      <dl className="grid grid-cols-3 divide-x divide-line rounded-card border border-line bg-surface animate-reveal-support">
         {stats.map((stat) => (
           <div key={stat.label} className="px-4 py-4 sm:px-6">
             <dt className="text-caption text-muted">{stat.label}</dt>
@@ -80,7 +80,7 @@ export default function Extracurriculars() {
         ))}
       </dl>
 
-      <ul className="divide-y divide-line border-t border-b border-line">
+      <ul className="divide-y divide-line border-t border-b border-line animate-reveal-body">
         {extracurriculars.map((activity) => (
           <li key={activity.title} className="py-6 space-y-2">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">

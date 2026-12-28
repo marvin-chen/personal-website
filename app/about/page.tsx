@@ -28,7 +28,7 @@ const technologies = ["Python", "JavaScript", "React", "TypeScript"];
 export default function About() {
   return (
     <div className="space-y-14">
-      <header className="max-w-measure space-y-2">
+      <header className="max-w-measure space-y-2 animate-reveal-lead">
         <h1 className="text-title text-ink">About Me</h1>
         <p className="text-lead text-muted">
           I&apos;m Marvin. My passion lies in leveraging technology to solve
@@ -36,7 +36,7 @@ export default function About() {
         </p>
       </header>
 
-      <section className="max-w-measure space-y-4 text-body text-body">
+      <section className="max-w-measure space-y-4 text-body text-body animate-reveal-body">
         <p>
           With a strong foundation in programming, I&apos;m always eager to
           learn and apply new technologies. My academic journey has equipped me

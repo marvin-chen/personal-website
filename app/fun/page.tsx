@@ -37,14 +37,14 @@ const funFacts = [
 export default function Fun() {
   return (
     <div className="space-y-14">
-      <header className="max-w-measure space-y-2">
+      <header className="max-w-measure space-y-2 animate-reveal-lead">
         <h1 className="text-title text-ink">Beyond the Code</h1>
         <p className="text-body text-muted">
           Beyond code and algorithms — here&apos;s what makes me tick.
         </p>
       </header>
 
-      <dl className="divide-y divide-line border-t border-b border-line">
+      <dl className="divide-y divide-line border-t border-b border-line animate-reveal-body">
         {funFacts.map((fact) => (
           <div
             key={fact.title}

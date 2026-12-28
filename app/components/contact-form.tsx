@@ -83,7 +83,7 @@ export default function ContactForm() {
 
   if (submitStatus === "success") {
     return (
-      <div className="rounded-card border border-line bg-surface p-6 sm:p-8">
+      <div className="rounded-card border border-line bg-surface p-6 sm:p-8 animate-state-in">
         <h2 id="contact-heading" className="text-heading text-ink mb-2">
           Message sent
         </h2>
@@ -213,7 +213,7 @@ export default function ContactForm() {
         </div>
 
         {submitStatus === "error" && (
-          <div className="rounded-control border border-danger/30 bg-danger/5 p-3.5 text-small text-danger">
+          <div className="rounded-control border border-danger/30 bg-danger/5 p-3.5 text-small text-danger animate-state-in">
             <p className="mb-1.5">
               There was an issue submitting your message.
             </p>

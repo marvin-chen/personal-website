@@ -334,3 +334,26 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: rgb(var(--muted));
 }
+
+/* ── Reduced motion ─────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-reveal-lead,
+  .animate-reveal-support,
+  .animate-reveal-body,
+  .animate-state-in {
+    animation-name: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
