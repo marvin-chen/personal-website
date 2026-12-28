@@ -2,12 +2,17 @@ import React from "react";
 import type { IconType } from "react-icons";
 import { FaJava } from "react-icons/fa";
 import {
+  SiAmazonwebservices,
+  SiAnthropic,
   SiBootstrap,
+  SiClaude,
   SiConfluence,
   SiCplusplus,
   SiCss3,
   SiDocker,
+  SiFastapi,
   SiFlask,
+  SiGit,
   SiGo,
   SiHtml5,
   SiJavascript,
@@ -16,10 +21,14 @@ import {
   SiNodedotjs,
   SiNumpy,
   SiPandas,
+  SiPostgresql,
+  SiPydantic,
+  SiPytest,
   SiPython,
   SiPytorch,
   SiReact,
   SiScikitlearn,
+  SiSupabase,
   SiSvelte,
   SiTableau,
   SiTensorflow,
@@ -31,7 +40,7 @@ interface BrandLogo {
   colorClass: string;
 }
 
-// Only established brand / technology logos — no generic icons.
+// Only established brand and technology logos (no generic icons).
 const brandLogos: Record<string, BrandLogo> = {
   Python: { icon: SiPython, colorClass: "text-[#3776AB] dark:text-[#5B9BD5]" },
   Java: { icon: FaJava, colorClass: "text-[#E76F00] dark:text-[#F89820]" },
@@ -39,12 +48,21 @@ const brandLogos: Record<string, BrandLogo> = {
   TypeScript: { icon: SiTypescript, colorClass: "text-[#3178C6] dark:text-[#60A5FA]" },
   "C++": { icon: SiCplusplus, colorClass: "text-[#00599C] dark:text-[#5C9CE6]" },
   "C/C++": { icon: SiCplusplus, colorClass: "text-[#00599C] dark:text-[#5C9CE6]" },
+  "Anthropic SDK": { icon: SiAnthropic, colorClass: "text-ink" },
+  Claude: { icon: SiClaude, colorClass: "text-[#D97757] dark:text-[#E89578]" },
+  Pydantic: { icon: SiPydantic, colorClass: "text-[#E92063] dark:text-[#F45B8C]" },
+  Pytest: { icon: SiPytest, colorClass: "text-[#0A9EDC] dark:text-[#38BDF8]" },
   TensorFlow: { icon: SiTensorflow, colorClass: "text-[#E26A00] dark:text-[#FF8F1F]" },
   PyTorch: { icon: SiPytorch, colorClass: "text-[#EE4C2C] dark:text-[#FF6B4A]" },
   "Scikit-learn": { icon: SiScikitlearn, colorClass: "text-[#D97706] dark:text-[#F7931E]" },
   React: { icon: SiReact, colorClass: "text-[#087EA4] dark:text-[#61DAFB]" },
   "Next.js": { icon: SiNextdotjs, colorClass: "text-ink" },
   "Node.js": { icon: SiNodedotjs, colorClass: "text-[#3C873A] dark:text-[#68A063]" },
+  FastAPI: { icon: SiFastapi, colorClass: "text-[#009688] dark:text-[#2DD4BF]" },
+  Supabase: { icon: SiSupabase, colorClass: "text-[#3ECF8E] dark:text-[#3ECF8E]" },
+  PostgreSQL: { icon: SiPostgresql, colorClass: "text-[#336791] dark:text-[#60A5FA]" },
+  AWS: { icon: SiAmazonwebservices, colorClass: "text-[#FF9900] dark:text-[#FBBF24]" },
+  Git: { icon: SiGit, colorClass: "text-[#F05032] dark:text-[#F9735B]" },
   Pandas: { icon: SiPandas, colorClass: "text-[#150458] dark:text-[#A5B4FC]" },
   NumPy: { icon: SiNumpy, colorClass: "text-[#013243] dark:text-[#4DABCF]" },
   Confluence: { icon: SiConfluence, colorClass: "text-[#172B4D] dark:text-[#4C9AFF]" },
