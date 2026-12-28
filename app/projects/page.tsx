@@ -8,14 +8,32 @@ import { TechChip } from "../components/tech-chip";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Technical work spanning web development, machine learning, and software engineering.",
+    "Projects across AI agents, full-stack web apps, machine learning, and campus tools.",
 };
 
 const projects = [
   {
+    title: "Prior-Auth MCP Agent",
+    date: "Dec 2026 - Present",
+    description:
+      "A healthcare prior-authorization agent built with the Anthropic Python SDK and a 4-tool Python MCP server that cross-checks clinical notes against CMS coverage policies and ICD-10 codes. Enforces strict Pydantic outputs, deterministic citation verification, pre-flight PHI scrubbing, and prompt caching (62.9% lower input-token cost), backed by a 25-case Pytest eval suite.",
+    techStack: ["Python", "Anthropic SDK", "Pydantic", "Pytest"],
+    github: "https://github.com/marvin-chen/prior-auth-mcp",
+    category: "AI & Healthcare",
+  },
+  {
+    title: "Little Spectrum",
+    date: "Oct 2026 - Present",
+    description:
+      "A full-stack multiplayer platform running 6 games on a shared engine for 30+ active users, with Supabase Row Level Security, SECURITY DEFINER functions, and signed-URL photo privacy. Built around a spec-driven agentic workflow with 3-tier CI covering unit tests, Postgres policy tests, and end-to-end suites.",
+    techStack: ["TypeScript", "Next.js", "Supabase", "PostgreSQL"],
+    github: "https://github.com/marvin-chen/little-spectrum",
+    category: "Full-Stack Platform",
+  },
+  {
     title: "Signable",
     description:
-      "ASL flashcard app with side-by-side comparison feature designed to help users learn American Sign Language through interactive visual learning.",
+      "An ASL flashcard app with a side-by-side video comparison view to help learners practice American Sign Language visually.",
     techStack: [
       "HTML",
       "CSS",
@@ -30,7 +48,7 @@ const projects = [
   {
     title: "Pokémon Classifier",
     description:
-      "Novel multimodal neural network that combines image recognition and numerical data analysis to accurately classify Pokémon species.",
+      "A multimodal neural network that combines image classification with numerical stats to identify Pokémon species.",
     techStack: ["Scikit-learn", "Python", "TensorFlow"],
     github: "https://github.com/marvin-chen/cos-independent-work",
     category: "Machine Learning",
@@ -38,7 +56,7 @@ const projects = [
   {
     title: "TigerRetail",
     description:
-      "User-friendly interface for peer-to-peer commerce on campus, facilitating safe and convenient transactions between students.",
+      "A peer-to-peer campus marketplace built for Princeton students to buy and sell items safely and easily.",
     techStack: ["Svelte", "TypeScript"],
     github: "https://github.com/tigerappsorg/tigerretail-2",
     category: "E-commerce Platform",
@@ -46,7 +64,7 @@ const projects = [
   {
     title: "Hoagie Mail",
     description:
-      "Official email distribution system for clubs and organizations, efficiently serving over 5,000 students across campus.",
+      "The official email distribution system for Princeton student clubs and organizations, serving over 5,000 students on campus.",
     techStack: ["TypeScript", "Go"],
     github: "https://github.com/HoagieClub/mail",
     category: "Communication System",
@@ -59,8 +77,8 @@ export default function Projects() {
       <header className="max-w-measure space-y-2 animate-reveal-lead">
         <h1 className="text-title text-ink">Projects</h1>
         <p className="text-body text-muted">
-          A showcase of my technical work spanning web development, machine
-          learning, and software engineering.
+          Things I&apos;ve built across AI systems, full-stack web apps, machine
+          learning, and campus tools.
         </p>
       </header>
 
@@ -80,6 +98,12 @@ export default function Projects() {
                 </div>
                 <p className="text-meta font-medium text-accent">
                   {project.category}
+                  {project.date ? (
+                    <span className="font-normal text-muted">
+                      {" · "}
+                      {project.date}
+                    </span>
+                  ) : null}
                 </p>
               </div>
               {project.github && (
@@ -112,7 +136,7 @@ export default function Projects() {
 
       <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
         <p className="text-small text-muted">
-          Interested in collaborating? Explore more repositories on GitHub.
+          Want to see more or collaborate on something? Check out my GitHub.
         </p>
         <a
           href={socialLinks.github}
