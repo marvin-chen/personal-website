@@ -1,22 +1,44 @@
-/* Import professional fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-::selection {
-  background-color: #0ea5e9;
-  color: #ffffff;
-}
-
-/* CSS Variables for fonts */
+/* ──────────────────────────────────────────────────────────────
+   Design tokens — see DESIGN.md
+   Primitive values live here as RGB channels; Tailwind maps the
+   semantic names (canvas, surface, line, ink, body, muted, accent).
+   ────────────────────────────────────────────────────────────── */
 :root {
-  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-}
+  /* Surfaces */
+  --canvas: 255 255 255; /* #ffffff page */
+  --surface: 250 250 250; /* #fafafa raised / inset areas */
+  --surface-2: 244 244 245; /* #f4f4f5 hover fill, chips */
+  --line: 232 232 232; /* #e8e8e8 hairline */
+  --line-strong: 212 212 212; /* #d4d4d4 input borders, hover hairline */
 
-/* Light theme colors */
-:root {
+  /* Text */
+  --ink: 23 23 23; /* #171717  17.9:1 headings, primary */
+  --body: 77 77 77; /* #4d4d4d   8.5:1 paragraphs */
+  --muted: 107 107 107; /* #6b6b6b   5.3:1 meta, captions */
+
+  /* Single accent — Princeton orange, deepened for text contrast */
+  --accent: 180 83 9; /* #b45309   5.0:1 focus, selection, link hover */
+  --danger: 185 28 28; /* #b91c1c */
+  --success: 21 128 61; /* #15803d */
+
+  /* Layout */
+  --page-width: 44rem; /* 704px reading column */
+  --gutter: 1.5rem;
+  --space-section: 5rem;
+
+  /* Motion primitives (used from Phase 3/4) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+
+  color-scheme: light;
+
+  /* Code (sugar-high) */
   --sh-class: #2d5e9d;
   --sh-identifier: #354150;
   --sh-sign: #8996a3;
@@ -28,10 +50,23 @@
   --sh-entity: #e25a1c;
 }
 
-/* Dark theme colors */
 .dark {
-  background-color: #121212;
-  transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --canvas: 10 10 10; /* #0a0a0a */
+  --surface: 17 17 17; /* #111111 */
+  --surface-2: 26 26 26; /* #1a1a1a */
+  --line: 35 35 35; /* #232323 */
+  --line-strong: 51 51 51; /* #333333 */
+
+  --ink: 237 237 237; /* #ededed 16.9:1 */
+  --body: 161 161 161; /* #a1a1a1  7.7:1 */
+  --muted: 143 143 143; /* #8f8f8f  6.1:1 */
+
+  --accent: 245 137 31; /* #f5891f  8.0:1 */
+  --danger: 248 113 113; /* #f87171 */
+  --success: 74 222 128; /* #4ade80 */
+
+  color-scheme: dark;
+
   --sh-class: #4c97f8;
   --sh-identifier: white;
   --sh-sign: #8996a3;
@@ -43,17 +78,51 @@
   --sh-entity: #e25a1c;
 }
 
-html {
-  min-width: 360px;
-  scroll-behavior: smooth;
+/* ── Base ───────────────────────────────────────────────────── */
+@layer base {
+  html {
+    min-width: 360px;
+    background-color: rgb(var(--canvas));
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans text-body;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: rgb(var(--accent) / 0.2);
+    color: rgb(var(--ink));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+  }
+
+  time,
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
 }
 
-body {
-  font-family: var(--font-inter);
-}
-
+/* ── Long-form (blog / MDX) ─────────────────────────────────── */
 .prose {
-  @apply text-[#333333] dark:text-[#D4D4D4];
+  @apply text-body;
 }
 
 .prose .anchor {
@@ -70,15 +139,15 @@ body {
 }
 
 .prose a {
-  @apply transition-all decoration-neutral-400 dark:decoration-neutral-600 underline-offset-2 decoration-[0.1em] font-normal text-[#333333] dark:text-[#D4D4D4];
+  @apply font-normal text-ink underline decoration-line-strong underline-offset-[3px] decoration-[0.08em];
 }
 
 .prose a:hover {
-  @apply dark:decoration-neutral-400 decoration-neutral-600;
+  @apply decoration-accent;
 }
 
 .prose .anchor:after {
-  @apply text-neutral-300 dark:text-neutral-700;
+  @apply text-line-strong;
   content: "#";
 }
 
@@ -87,11 +156,11 @@ body {
 }
 
 .prose pre {
-  @apply bg-[#F7F7F7] dark:bg-[#181818] rounded-lg overflow-x-auto;
+  @apply bg-surface border border-line rounded-card overflow-x-auto;
 }
 
 .prose code {
-  @apply px-1 py-0.5 rounded-lg;
+  @apply px-1 py-0.5 rounded-control;
 }
 
 .prose pre code {
@@ -110,15 +179,15 @@ body {
 }
 
 .prose h2,
-h3,
-h4,
-h5,
-h6 {
-  @apply font-medium tracking-tight !important;
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+  @apply font-semibold tracking-tight text-ink !important;
 }
 
 .prose strong {
-  @apply font-medium;
+  @apply font-medium text-ink;
 }
 
 .prose > :first-child {
@@ -164,84 +233,26 @@ table {
   text-wrap: balance;
 }
 
-/* Professional button styles */
-.btn-primary {
-  background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
-  border: 1px solid rgba(14, 165, 233, 0.2);
-  padding: 12px 24px;
-  border-radius: 8px;
-  color: white;
-  font-weight: 500;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 25px rgba(14, 165, 233, 0.3);
-}
-
-.btn-secondary {
-  background: transparent;
-  border: 1px solid rgba(107, 114, 128, 0.3);
-  padding: 12px 24px;
-  border-radius: 8px;
-  color: rgba(107, 114, 128, 1);
-  font-weight: 500;
-  transition: all 0.3s ease;
-}
-
-.btn-secondary:hover {
-  border-color: #0ea5e9;
-  color: #0ea5e9;
-  transform: translateY(-1px);
-}
-
-.card-subtle {
-  background: rgba(26, 26, 26, 0.6);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  transition: all 0.3s ease;
-}
-
-.card-subtle:hover {
-  transform: translateY(-2px);
-  border-color: rgba(14, 165, 233, 0.3);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-}
-
-.text-gradient-subtle {
-  background: linear-gradient(135deg, #e5e7eb, #9ca3af);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-accent {
-  color: #0ea5e9;
-}
-
-/* Smooth scroll behavior */
+/* ── Browser chrome ─────────────────────────────────────────── */
 html {
-  scroll-behavior: smooth;
+  scrollbar-color: rgb(var(--line-strong)) transparent;
 }
 
-/* Professional scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(0,0,0,0.1);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(14, 165, 233, 0.6);
-  border-radius: 3px;
+  background: rgb(var(--line-strong));
+  border: 3px solid rgb(var(--canvas));
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(14, 165, 233, 0.8);
+  background: rgb(var(--muted));
 }

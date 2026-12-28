@@ -75,7 +75,7 @@ export default function RootLayout({
           title="JSON Feed"
         />
       </head>
-      <body className="antialiased bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen">
+      <body className="antialiased bg-canvas text-ink min-h-screen">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
