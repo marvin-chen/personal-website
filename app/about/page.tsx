@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { FaExternalLinkAlt } from "react-icons/fa";
+import { FaDownload } from "react-icons/fa";
 import { TechChip } from "../components/tech-chip";
 
 export const metadata: Metadata = {
@@ -9,8 +9,7 @@ export const metadata: Metadata = {
   description: "About Marvin Chen — background, technical skills, and resume.",
 };
 
-const resumeLink =
-  "https://drive.google.com/file/d/11IFZPgodvg4nvAYTpNK8aUfzt3xMWazl/view?usp=sharing";
+const RESUME_PDF_PATH = "/resume.pdf";
 
 const skills = [
   {
@@ -121,13 +120,12 @@ export default function About() {
               View Resume
             </Link>
             <a
-              href={resumeLink}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={RESUME_PDF_PATH}
+              download="Marvin_Chen_Resume.pdf"
               className="btn-secondary"
             >
-              <FaExternalLinkAlt className="size-3.5" aria-hidden="true" />
-              Google Drive
+              <FaDownload className="size-3.5" aria-hidden="true" />
+              Download PDF
             </a>
           </div>
         </div>

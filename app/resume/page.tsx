@@ -14,10 +14,7 @@ export const metadata: Metadata = {
   description: "Marvin Chen — resume, experience, and qualifications.",
 };
 
-const RESUME_FILE_ID = "11IFZPgodvg4nvAYTpNK8aUfzt3xMWazl";
-const resumeViewUrl = `https://drive.google.com/file/d/${RESUME_FILE_ID}/view?usp=sharing`;
-const resumeEmbedUrl = `https://drive.google.com/file/d/${RESUME_FILE_ID}/preview`;
-const resumeDownloadUrl = `https://drive.google.com/uc?export=download&id=${RESUME_FILE_ID}`;
+const RESUME_PDF_PATH = "/resume.pdf";
 
 const quickLinks = [
   {
@@ -53,22 +50,21 @@ export default function Resume() {
 
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <a
-            href={resumeDownloadUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={RESUME_PDF_PATH}
+            download="Marvin_Chen_Resume.pdf"
             className="btn-primary"
           >
             <FaDownload className="size-3.5" aria-hidden="true" />
             Download PDF
           </a>
           <a
-            href={resumeViewUrl}
+            href={RESUME_PDF_PATH}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-secondary"
           >
             <FaExternalLinkAlt className="size-3.5" aria-hidden="true" />
-            Open in Drive
+            Open PDF
           </a>
         </div>
       </header>
@@ -78,11 +74,9 @@ export default function Resume() {
         className="overflow-hidden rounded-card border border-line bg-surface animate-reveal-support"
       >
         <iframe
-          src={resumeEmbedUrl}
+          src={`${RESUME_PDF_PATH}#view=FitH`}
           title="Marvin Chen Resume"
-          className="w-full h-[70dvh] min-h-[560px] sm:h-[860px] border-0 bg-canvas"
-          loading="lazy"
-          allow="autoplay"
+          className="w-full h-[70dvh] min-h-[560px] sm:h-[880px] border-0 bg-canvas"
         />
       </section>
 
