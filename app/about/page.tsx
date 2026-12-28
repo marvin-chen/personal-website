@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { FaExternalLinkAlt } from "react-icons/fa";
+import { TechChip } from "../components/tech-chip";
 
 export const metadata: Metadata = {
   title: "About",
@@ -80,11 +81,8 @@ export default function About() {
             <dd className="sm:col-span-2">
               <ul className="flex flex-wrap gap-1.5">
                 {technologies.map((tech) => (
-                  <li
-                    key={tech}
-                    className="rounded-control border border-line bg-surface px-2.5 py-0.5 text-caption text-body"
-                  >
-                    {tech}
+                  <li key={tech}>
+                    <TechChip name={tech} />
                   </li>
                 ))}
               </ul>

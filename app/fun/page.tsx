@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
+import { SiPokemon } from "react-icons/si";
 
 export const metadata: Metadata = {
   title: "Fun",
@@ -50,7 +51,15 @@ export default function Fun() {
             key={fact.title}
             className="grid grid-cols-1 gap-1.5 py-5 sm:grid-cols-3 sm:gap-6"
           >
-            <dt className="text-small font-medium text-ink">{fact.title}</dt>
+            <dt className="flex items-center gap-2 text-small font-medium text-ink">
+              <span>{fact.title}</span>
+              {fact.title === "Pokémon Fan" && (
+                <SiPokemon
+                  className="size-10 shrink-0 text-[#2A75BB] dark:text-[#FFCB05]"
+                  aria-hidden="true"
+                />
+              )}
+            </dt>
             <dd className="text-small text-body sm:col-span-2">
               {fact.description}
             </dd>

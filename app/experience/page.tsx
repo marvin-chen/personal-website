@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { TechChip } from "../components/tech-chip";
 
 export const metadata: Metadata = {
   title: "Experience",
@@ -84,11 +85,8 @@ export default function Experience() {
 
             <ul className="flex flex-wrap gap-1.5 pt-1" aria-label="Technologies used">
               {exp.techStack.map((tech) => (
-                <li
-                  key={tech}
-                  className="rounded-control border border-line bg-surface px-2.5 py-0.5 text-caption text-body"
-                >
-                  {tech}
+                <li key={tech}>
+                  <TechChip name={tech} />
                 </li>
               ))}
             </ul>

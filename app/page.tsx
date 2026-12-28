@@ -3,12 +3,16 @@ import Link from "next/link";
 import { socialLinks } from "./config";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import ContactForm from "./components/contact-form";
+import { TechChip } from "./components/tech-chip";
 
 const skills = [
-  { name: "Programming", items: "Python, Java, JavaScript, C/C++" },
-  { name: "Machine Learning", items: "TensorFlow, PyTorch, Scikit-learn" },
-  { name: "Web Development", items: "React, Next.js, Node.js" },
-  { name: "Data Analysis", items: "Pandas, NumPy, Matplotlib" },
+  { name: "Programming", items: ["Python", "Java", "JavaScript", "C/C++"] },
+  {
+    name: "Machine Learning",
+    items: ["TensorFlow", "PyTorch", "Scikit-learn"],
+  },
+  { name: "Web Development", items: ["React", "Next.js", "Node.js"] },
+  { name: "Data Analysis", items: ["Pandas", "NumPy", "Matplotlib"] },
 ];
 
 export default function Page() {
@@ -111,14 +115,20 @@ export default function Page() {
           {skills.map((skill) => (
             <div
               key={skill.name}
-              className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3 sm:gap-4"
+              className="grid grid-cols-1 gap-2 py-3.5 sm:grid-cols-3 sm:items-center sm:gap-4"
             >
               <dt className="flex items-center gap-2 text-small font-medium text-ink">
                 <span className="size-1.5 shrink-0 rounded-full bg-accent/80" aria-hidden="true" />
                 {skill.name}
               </dt>
-              <dd className="text-small text-body sm:col-span-2">
-                {skill.items}
+              <dd className="sm:col-span-2">
+                <ul className="flex flex-wrap gap-1.5">
+                  {skill.items.map((item) => (
+                    <li key={item}>
+                      <TechChip name={item} />
+                    </li>
+                  ))}
+                </ul>
               </dd>
             </div>
           ))}

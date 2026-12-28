@@ -1,7 +1,9 @@
 import React from "react";
 import type { Metadata } from "next";
 import { FaGithub } from "react-icons/fa";
+import { SiPokemon } from "react-icons/si";
 import { socialLinks } from "../config";
+import { TechChip } from "../components/tech-chip";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -67,7 +69,15 @@ export default function Projects() {
           <li key={project.title} className="py-7 space-y-3">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
               <div className="min-w-0">
-                <h2 className="text-heading text-ink">{project.title}</h2>
+                <div className="flex items-center gap-2.5">
+                  <h2 className="text-heading text-ink">{project.title}</h2>
+                  {project.title === "Pokémon Classifier" && (
+                    <SiPokemon
+                      className="size-10 shrink-0 text-[#2A75BB] dark:text-[#FFCB05]"
+                      aria-hidden="true"
+                    />
+                  )}
+                </div>
                 <p className="text-meta font-medium text-accent">
                   {project.category}
                 </p>
@@ -91,11 +101,8 @@ export default function Projects() {
 
             <ul className="flex flex-wrap gap-1.5 pt-1" aria-label="Technology stack">
               {project.techStack.map((tech) => (
-                <li
-                  key={tech}
-                  className="rounded-control border border-line bg-surface px-2.5 py-0.5 text-caption text-body"
-                >
-                  {tech}
+                <li key={tech}>
+                  <TechChip name={tech} />
                 </li>
               ))}
             </ul>
