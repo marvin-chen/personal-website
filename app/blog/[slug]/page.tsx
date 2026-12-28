@@ -85,15 +85,13 @@ export default function Blog({ params }) {
           }),
         }}
       />
-      <h1 className="title mb-3 font-medium text-2xl tracking-tight">
-        {post.metadata.title}
-      </h1>
-      <div className="flex justify-between items-center mt-2 mb-8 text-medium">
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+      <header className="mb-8 space-y-2 border-b border-line pb-6">
+        <h1 className="title text-title text-ink">{post.metadata.title}</h1>
+        <time className="block font-mono text-meta text-muted tabular-nums">
           {formatDate(post.metadata.publishedAt)}
-        </p>
-      </div>
-      <article className="prose prose-quoteless prose-neutral dark:prose-invert">
+        </time>
+      </header>
+      <article className="prose prose-quoteless prose-neutral dark:prose-invert max-w-measure">
         <CustomMDX source={post.content} />
       </article>
     </section>

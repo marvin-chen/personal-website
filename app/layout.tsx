@@ -1,6 +1,5 @@
 import "./global.css";
-import "./themetransition.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Navbar } from "./components/nav";
@@ -10,16 +9,26 @@ import Footer from "./components/footer";
 import { ThemeProvider } from "./components/theme-switch";
 import { metaData } from "./config";
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(metaData.baseUrl),
   title: {
-    default: metaData.title,
-    template: `%s | ${metaData.title}`,
+    default: metaData.name,
+    template: `%s | ${metaData.name}`,
   },
   description: metaData.description,
   openGraph: {
     images: metaData.ogImage,
-    title: metaData.title,
+    title: metaData.name,
     description: metaData.description,
     url: metaData.baseUrl,
     siteName: metaData.name,
@@ -46,7 +55,8 @@ export const metadata: Metadata = {
   },
 };
 
-const cx = (...classes) => classes.filter(Boolean).join(" ");
+const cx = (...classes: Array<string | false | null | undefined>) =>
+  classes.filter(Boolean).join(" ");
 
 export default function RootLayout({
   children,
@@ -54,7 +64,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={cx(GeistSans.variable, GeistMono.variable)}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={cx(GeistSans.variable, GeistMono.variable)}
+    >
       <head>
         <link
           rel="alternate"
@@ -75,21 +89,33 @@ export default function RootLayout({
           title="JSON Feed"
         />
       </head>
-      <body className="antialiased bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-        >          
-          <main className="relative z-10 flex-auto min-w-0 mt-2 md:mt-6 px-6 sm:px-4 md:px-0 max-w-[900px] w-full mx-auto">
+      <body className="antialiased bg-canvas text-ink min-h-dvh">
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-control focus:bg-ink focus:px-3 focus:py-2 focus:text-small focus:font-medium focus:text-canvas"
+          >
+            Skip to content
+          </a>
+          <div
+            className="flex min-h-dvh flex-col mx-auto w-full max-w-page"
+            style={{
+              paddingLeft: "max(1.5rem, env(safe-area-inset-left))",
+              paddingRight: "max(1.5rem, env(safe-area-inset-right))",
+            }}
+          >
             <Navbar />
-            <div>
+            <main
+              id="main-content"
+              tabIndex={-1}
+              className="flex-1 min-w-0 py-10 md:py-14 focus:outline-none"
+            >
               {children}
-            </div>
+            </main>
             <Footer />
-            <Analytics />
-            <SpeedInsights />
-          </main>
+          </div>
+          <Analytics />
+          <SpeedInsights />
         </ThemeProvider>
       </body>
     </html>

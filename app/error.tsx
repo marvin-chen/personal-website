@@ -14,8 +14,16 @@ export default function Error({
   }, [error]);
 
   return (
-    <div>
-      <p>Oops! Something went wrong... maybe try refreshing?</p>
-    </div>
+    <section className="max-w-measure space-y-4 py-8">
+      <h1 className="text-title text-ink">Something went wrong</h1>
+      <p className="text-body text-muted">
+        An unexpected error occurred while rendering this page.
+      </p>
+      <div className="pt-2">
+        <button type="button" onClick={() => reset()} className="btn-primary">
+          Try again
+        </button>
+      </div>
+    </section>
   );
 }

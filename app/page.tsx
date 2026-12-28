@@ -1,111 +1,212 @@
 import Image from "next/image";
+import Link from "next/link";
 import { socialLinks } from "./config";
-import { FaGithub, FaLinkedin, FaEnvelope, FaPython, FaReact, FaNodeJs, FaDatabase } from "react-icons/fa";
-import { SiTypescript, SiPytorch, SiPostgresql, SiMongodb, SiPandas, SiJavascript } from "react-icons/si";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import ContactForm from "./components/contact-form";
 
+const selectedExperience = [
+  {
+    role: "Software Engineer",
+    company: "Color Health",
+    date: "Jul 2026 - Present",
+    summary:
+      "Building internal eligibility tools and data pipelines for the Customer Operations team in San Francisco.",
+  },
+  {
+    role: "Information Technology Intern",
+    company: "L'Oréal",
+    date: "Jun - Aug 2025",
+    summary:
+      "Worked on retail POS integrations and built interactive React clienteling prototypes for Aesop and Kiehl's stores.",
+  },
+  {
+    role: "Trading System Development Intern",
+    company: "Mirae Asset Securities",
+    date: "Jun - Aug 2024",
+    summary:
+      "Cut critical-path latency by 15% in a C++ high-frequency trading platform in Seoul.",
+  },
+];
+
+const selectedProjects = [
+  {
+    title: "Prior-Auth MCP Agent",
+    category: "AI & Healthcare",
+    summary:
+      "Healthcare prior-authorization agent cross-checking clinical notes against CMS coverage policies.",
+    href: "https://github.com/marvin-chen/prior-auth-mcp",
+  },
+  {
+    title: "Little Spectrum",
+    category: "Full-Stack Platform",
+    summary:
+      "Full-stack multiplayer web platform running six games on a shared engine.",
+    href: "https://github.com/marvin-chen/little-spectrum",
+  },
+  {
+    title: "Hoagie Mail",
+    category: "Communication System",
+    summary:
+      "Official campus email distribution system serving 5,000+ students at Princeton.",
+    href: "https://github.com/HoagieClub/mail",
+  },
+];
+
 export default function Page() {
-  const skills = [
-    { name: 'Programming', icon: FaPython, description: 'Python, Java, JavaScript, C/C++' },
-    { name: 'Machine Learning', icon: SiPytorch, description: 'TensorFlow, PyTorch, Scikit-learn' },
-    { name: 'Web Development', icon: FaReact, description: 'React, Next.js, Node.js' },
-    { name: 'Data Analysis', icon: SiPandas, description: 'Pandas, NumPy, Matplotlib' }
-  ];
-
   return (
-    <div className="min-h-screen py-12">
-      {/* Hero Section */}
-      <section className="text-center mb-16 animate-fade-in-up">
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6 bg-gradient-to-r from-accent-blue to-accent-purple bg-clip-text text-transparent">
-          Marvin Chen
-        </h1>
-        <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
-          Computer Science Student at Princeton University
-        </p>
-        <div className="flex justify-center gap-6">
-          <a 
-            href={socialLinks.linkedin} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="flex items-center gap-2 px-6 py-3 bg-accent-blue text-white rounded-lg hover:bg-accent-blue/90 transition-colors duration-300"
-          >
-            <FaLinkedin className="w-5 h-5" />
-            LinkedIn
-          </a>
-          <a 
-            href={socialLinks.github} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="flex items-center gap-2 px-6 py-3 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors duration-300"
-          >
-            <FaGithub className="w-5 h-5" />
-            GitHub
-          </a>
-        </div>
-      </section>
+    <div className="space-y-16">
+      {/* Hero */}
+      <section className="flex flex-col-reverse gap-8 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0 max-w-measure space-y-5 animate-reveal-lead">
+          <div className="space-y-2">
+            <h1 className="text-title sm:text-display text-ink">Marvin Chen</h1>
+            <p className="text-lead text-muted">
+              Software Engineer at Color Health
+            </p>
+          </div>
 
-      {/* Main Content */}
-      <section className="grid lg:grid-cols-3 gap-12 items-start mb-16">
-        {/* Profile Image */}
-        <div className="lg:order-last flex justify-center">
-          <div className="relative group">
+          <p className="text-body text-body">
+            I graduated from{" "}
+            <strong className="font-medium text-ink">
+              Princeton University
+            </strong>{" "}
+            in May 2026 with a B.S.E. in{" "}
+            <strong className="font-medium text-ink">Computer Science</strong>{" "}
+            and minors in{" "}
+            <strong className="font-medium text-ink">Finance</strong> and{" "}
+            <strong className="font-medium text-ink">East Asian Studies</strong>.
+            These days I live in San Francisco and work full time as a software
+            engineer at{" "}
+            <strong className="font-medium text-ink">Color Health</strong>.{" "}
+            <Link href="/about" className="link-inline text-small">
+              More about me
+            </Link>
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href={socialLinks.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary"
+            >
+              <FaLinkedin className="size-4" aria-hidden="true" />
+              LinkedIn
+            </a>
+            <a
+              href={socialLinks.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+            >
+              <FaGithub className="size-4" aria-hidden="true" />
+              GitHub
+            </a>
+            <Link
+              href="/resume"
+              className="inline-flex items-center px-2 py-2 text-small text-muted transition-colors duration-150 hover:text-ink"
+            >
+              Resume
+            </Link>
+          </div>
+        </div>
+
+        <div className="shrink-0 animate-reveal-support">
+          <div className="relative overflow-hidden rounded-card size-32 sm:size-40 shadow-[0_10px_28px_-10px_rgb(var(--accent)/0.22)]">
             <Image
               src="/Headshot.jpg"
-              alt="Marvin Chen - Computer Science Student"
-              className="rounded-2xl shadow-lg group-hover:shadow-xl transition-shadow duration-300"
-              width={300}
-              height={300}
+              alt="Marvin Chen"
+              width={320}
+              height={320}
               priority
+              className="size-full object-cover"
+            />
+            <span
+              className="pointer-events-none absolute inset-0 rounded-card ring-1 ring-inset ring-ink/10"
+              aria-hidden="true"
             />
           </div>
         </div>
-
-        {/* About Content */}
-        <div className="lg:col-span-2 space-y-6">
-          <div className="prose prose-lg dark:prose-invert max-w-none">
-            <p className="text-lg leading-relaxed">
-              I'm a fourth-year <strong>Computer Science</strong> student at 
-              <strong> Princeton University</strong> with minors in 
-              <strong> Finance</strong> and <strong> East Asian Studies</strong>, graduating in Spring 2026.
-            </p>
-            
-            <p className="text-lg leading-relaxed">
-              My technical expertise spans programming in Python, Java, JavaScript, and C/C++, 
-              with hands-on experience in web development, data analysis, and machine learning applications.
-            </p>
-            
-            <p className="text-lg leading-relaxed">
-              I've developed several projects involving web applications, machine learning models, 
-              and data analysis tools. These experiences have allowed me to apply theoretical knowledge 
-              to real-world problems and contribute to open-source communities.
-            </p>
-          </div>
-        </div>
       </section>
 
-      {/* Skills Section */}
-      <section className="mb-16">
-        <h2 className="text-3xl font-bold text-center mb-12">Technical Skills</h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {skills.map((skill, index) => {
-            const IconComponent = skill.icon;
-            return (
-              <div 
-                key={skill.name}
-                className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow duration-300 animate-fade-in-up"
-                style={{animationDelay: `${index * 0.1}s`}}
-              >
-                <IconComponent className="w-8 h-8 text-accent-blue mb-4" />
-                <h3 className="text-lg font-semibold mb-2">{skill.name}</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">{skill.description}</p>
+      {/* Selected Experience */}
+      <section
+        aria-labelledby="selected-experience-heading"
+        className="border-t border-line pt-10 animate-reveal-body"
+      >
+        <div className="mb-5 flex items-baseline justify-between gap-4">
+          <h2 id="selected-experience-heading" className="text-heading text-ink">
+            Experience
+          </h2>
+          <Link href="/experience" className="link-inline text-small">
+            All experience
+          </Link>
+        </div>
+
+        <ul className="divide-y divide-line border-t border-b border-line">
+          {selectedExperience.map((item) => (
+            <li key={item.company} className="py-4 space-y-1">
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
+                <p className="text-small text-ink">
+                  <span className="font-medium">{item.role}</span>
+                  <span className="text-muted"> · </span>
+                  <span className="font-medium text-accent">{item.company}</span>
+                </p>
+                <time
+                  className={`shrink-0 font-mono text-caption tabular-nums ${
+                    item.date.includes("Present")
+                      ? "font-medium text-accent"
+                      : "text-muted"
+                  }`}
+                >
+                  {item.date}
+                </time>
               </div>
-            );
-          })}
-        </div>
+              <p className="text-small text-muted">{item.summary}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* Contact Form */}
-      <section className="text-center">
+      {/* Selected Projects */}
+      <section
+        aria-labelledby="selected-projects-heading"
+        className="border-t border-line pt-10"
+      >
+        <div className="mb-5 flex items-baseline justify-between gap-4">
+          <h2 id="selected-projects-heading" className="text-heading text-ink">
+            Projects
+          </h2>
+          <Link href="/projects" className="link-inline text-small">
+            All projects
+          </Link>
+        </div>
+
+        <ul className="divide-y divide-line border-t border-b border-line">
+          {selectedProjects.map((project) => (
+            <li key={project.title} className="py-4 space-y-1">
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
+                <p className="text-small text-ink">
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-inline font-medium"
+                  >
+                    {project.title}
+                  </a>
+                  <span className="text-muted"> · </span>
+                  <span className="text-meta text-accent">{project.category}</span>
+                </p>
+              </div>
+              <p className="text-small text-muted">{project.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Contact */}
+      <section aria-labelledby="contact-heading" className="border-t border-line pt-10">
         <ContactForm />
       </section>
     </div>

@@ -1,44 +1,66 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ThemeSwitch } from "./theme-switch";
 import { metaData } from "../config";
 
-const navItems = {
-  "/about": { name: "About" },
-  "/experience": { name: "Experience" },
-  "/projects": { name: "Projects" },
-  "/extracurriculars": { name: "Extracurriculars" },
-  "/fun": { name: "Fun" },
-};
+const navItems = [
+  { path: "/about", name: "About" },
+  { path: "/experience", name: "Experience" },
+  { path: "/projects", name: "Projects" },
+  { path: "/extracurriculars", name: "Extracurriculars" },
+  { path: "/fun", name: "Fun" },
+];
 
 export function Navbar() {
+  const pathname = usePathname();
+
   return (
-    <nav className="lg:mb-16 mb-12 py-4">
-      <div className="flex flex-col md:flex-row md:items-center justify-between">
-        <div className="flex items-center mb-6 md:mb-0">
-          <Link 
-            href="/" 
-            className="text-2xl font-bold tracking-tight bg-gradient-to-r from-accent-blue to-accent-purple bg-clip-text text-transparent hover:scale-105 transition-transform duration-300"
+    <header className="border-b border-line py-4">
+      <nav
+        aria-label="Primary"
+        className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <div className="flex items-center justify-between">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-small font-semibold tracking-tight text-ink transition-opacity duration-150 hover:opacity-75"
           >
-            {metaData.title}
+            <span
+              className="size-2 rounded-full bg-accent"
+              aria-hidden="true"
+            />
+            {metaData.name}
           </Link>
-        </div>
-        
-        <div className="flex flex-wrap gap-6 items-center">
-          {Object.entries(navItems).map(([path, { name }]) => (
-            <Link
-              key={path}
-              href={path}
-              className="text-gray-600 dark:text-gray-300 hover:text-accent-blue dark:hover:text-accent-blue transition-colors duration-300 font-medium"
-            >
-              {name}
-            </Link>
-          ))}
-          
-          <div className="ml-2">
+          <div className="sm:hidden">
             <ThemeSwitch />
           </div>
         </div>
-      </div>
-    </nav>
+
+        <div className="no-scrollbar -mx-6 flex items-center gap-x-3.5 overflow-x-auto px-6 sm:mx-0 sm:gap-x-5 sm:overflow-visible sm:px-0">
+          {navItems.map(({ path, name }) => {
+            const isActive = pathname === path;
+            return (
+              <Link
+                key={path}
+                href={path}
+                aria-current={isActive ? "page" : undefined}
+                className={`relative inline-flex min-h-[40px] shrink-0 items-center whitespace-nowrap py-1 text-meta sm:text-small transition-colors duration-150 sm:min-h-0 ${
+                  isActive
+                    ? "font-medium text-ink after:absolute after:inset-x-0 after:bottom-1 sm:after:-bottom-0.5 after:h-[1.5px] after:rounded-full after:bg-accent"
+                    : "text-muted hover:text-ink"
+                }`}
+              >
+                {name}
+              </Link>
+            );
+          })}
+          <div className="hidden sm:flex sm:items-center sm:pl-3 sm:border-l sm:border-line">
+            <ThemeSwitch />
+          </div>
+        </div>
+      </nav>
+    </header>
   );
 }

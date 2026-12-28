@@ -1,92 +1,91 @@
 /** @type {import('tailwindcss').Config} */
+
+// Colors are stored as RGB channels in CSS variables (see app/global.css)
+// so Tailwind's opacity modifiers keep working: `bg-ink/5`, `border-line/60`.
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 module.exports = {
   darkMode: "class",
+  future: {
+    hoverOnlyWhenSupported: true,
+  },
   content: ["./app/**/*.{js,ts,jsx,tsx,mdx}", "./public/**/*.svg"],
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-geist-mono)", "Menlo", "Monaco", "monospace"],
-        display: ["var(--font-inter)", "system-ui", "sans-serif"],
-        heading: ["var(--font-inter)", "system-ui", "sans-serif"],
+        sans: ["var(--font-geist-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-geist-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        // Legacy aliases — single family on purpose.
+        display: ["var(--font-geist-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        heading: ["var(--font-geist-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
+
+      // Type scale — one family, hierarchy carried by size, weight and tracking.
+      fontSize: {
+        caption: ["0.75rem", { lineHeight: "1rem", letterSpacing: "0" }], // 12
+        meta: ["0.8125rem", { lineHeight: "1.25rem", letterSpacing: "0" }], // 13
+        small: ["0.875rem", { lineHeight: "1.375rem", letterSpacing: "-0.005em" }], // 14
+        body: ["1rem", { lineHeight: "1.625rem", letterSpacing: "-0.011em" }], // 16
+        lead: ["1.125rem", { lineHeight: "1.75rem", letterSpacing: "-0.014em" }], // 18
+        heading: ["1.25rem", { lineHeight: "1.75rem", letterSpacing: "-0.02em", fontWeight: "600" }], // 20
+        title: ["1.75rem", { lineHeight: "2.125rem", letterSpacing: "-0.028em", fontWeight: "600" }], // 28
+        display: ["2.75rem", { lineHeight: "3rem", letterSpacing: "-0.035em", fontWeight: "600" }], // 44
+      },
+
+      colors: {
+        canvas: token("canvas"),
+        surface: { DEFAULT: token("surface"), 2: token("surface-2") },
+        line: { DEFAULT: token("line"), strong: token("line-strong") },
+        ink: token("ink"),
+        body: token("body"),
+        muted: token("muted"),
+        accent: token("accent"),
+        "on-accent": token("on-accent"),
+        danger: token("danger"),
+        success: token("success"),
+      },
+
+      borderRadius: {
+        control: "6px",
+        card: "12px",
+      },
+
+      maxWidth: {
+        page: "var(--page-width)",
+        measure: "65ch",
+      },
+
+      spacing: {
+        gutter: "var(--gutter)",
+        section: "var(--space-section)",
+      },
+
+      transitionTimingFunction: {
+        out: "var(--ease-out)",
+        "in-out": "var(--ease-in-out)",
+      },
+
       keyframes: {
-        'fade-in-up': {
-          '0%': {
-            opacity: '0',
-            transform: 'translateY(5px)'
-          },
-          '100%': {
-            opacity: '1',
-            transform: 'translateY(0)'
-          },
+        "reveal-up": {
+          "0%": { opacity: "0", transform: "translateY(6px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
         },
-        'glow-pulse': {
-          '0%, 100%': {
-            boxShadow: '0 0 5px currentColor, 0 0 10px currentColor, 0 0 15px currentColor',
-          },
-          '50%': {
-            boxShadow: '0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor',
-          },
+        "reveal-fade": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
         },
-        'neon-flicker': {
-          '0%, 100%': { opacity: '1' },
-          '1%, 3%, 5%, 7%': { opacity: '0.8' },
-          '2%, 4%, 6%': { opacity: '1' },
-        },
-        'float': {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
-        },
-        'slide-in-right': {
-          '0%': {
-            opacity: '0',
-            transform: 'translateX(100px)'
-          },
-          '100%': {
-            opacity: '1',
-            transform: 'translateX(0)'
-          },
-        },
-        'bounce-in': {
-          '0%': {
-            opacity: '0',
-            transform: 'scale(0.3)',
-          },
-          '50%': {
-            opacity: '1',
-            transform: 'scale(1.05)',
-          },
-          '70%': {
-            transform: 'scale(0.9)',
-          },
-          '100%': {
-            opacity: '1',
-            transform: 'scale(1)',
-          },
-        },
-        'text-shimmer': {
-          '0%': {
-            backgroundPosition: '0% 50%',
-          },
-          '50%': {
-            backgroundPosition: '100% 50%',
-          },
-          '100%': {
-            backgroundPosition: '0% 50%',
-          },
+        "state-in": {
+          "0%": { opacity: "0", transform: "scale(0.98)" },
+          "100%": { opacity: "1", transform: "scale(1)" },
         },
       },
       animation: {
-        'fade-in-up': 'fade-in-up 0.2s ease-out forwards',
-        'glow-pulse': 'glow-pulse 2s ease-in-out infinite',
-        'neon-flicker': 'neon-flicker 1.5s infinite linear',
-        'float': 'float 3s ease-in-out infinite',
-        'slide-in-right': 'slide-in-right 0.3s ease-out forwards',
-        'bounce-in': 'bounce-in 0.3s ease-out forwards',
-        'text-shimmer': 'text-shimmer 2s linear infinite',
-        'spin-slow': 'spin 3s linear infinite',
+        "reveal-lead": "reveal-up 360ms var(--ease-out) both",
+        "reveal-support": "reveal-up 320ms var(--ease-out) 60ms both",
+        "reveal-body": "reveal-fade 280ms var(--ease-out) 110ms both",
+        "state-in": "state-in 180ms var(--ease-out) both",
       },
+
       typography: {
         quoteless: {
           css: {
@@ -94,68 +93,6 @@ module.exports = {
             "blockquote p:first-of-type::after": { content: "none" },
           },
         },
-      },
-      colors: {
-        // Subtle accent colors for professional look
-        accent: {
-          blue: '#0ea5e9', // sky-500
-          purple: '#8b5cf6', // violet-500
-          emerald: '#10b981', // emerald-500
-          amber: '#f59e0b', // amber-500
-        },
-        // Professional gray scale
-        gray: {
-          50: '#f9fafb',
-          100: '#f3f4f6',
-          200: '#e5e7eb',
-          300: '#d1d5db',
-          400: '#9ca3af',
-          500: '#6b7280',
-          600: '#4b5563',
-          700: '#374151',
-          800: '#1f2937',
-          900: '#111827',
-          950: '#030712',
-        },
-        primary: {
-          100: '#e0f7fa',
-          200: '#b2ebf2',
-          300: '#80deea',
-          400: '#4dd0e1',
-          500: '#26c6da',
-          600: '#00bcd4',
-          700: '#00acc1',
-          800: '#0097a7',
-          900: '#00838f',
-        },
-        secondary: {
-          100: '#f0f4c3',
-          200: '#e6ee9c',
-          300: '#dce775',
-          400: '#c4dd00',
-          500: '#aeea00',
-          600: '#76ff03',
-          700: '#64dd17',
-          800: '#4caf50',
-          900: '#388e3c',
-        },
-        dark: {
-          100: '#0f0f0f',
-          200: '#1a1a1a',
-          300: '#262626',
-          400: '#404040',
-          500: '#525252',
-          600: '#737373',
-          700: '#a3a3a3',
-          800: '#d4d4d4',
-          900: '#f5f5f5',
-        },
-      },
-      backgroundImage: {
-        'gradient-primary': 'linear-gradient(to right, var(--tw-gradient-stops))',
-        'gradient-primary-vertical': 'linear-gradient(to bottom, var(--tw-gradient-stops))',
-        'gradient-subtle': 'linear-gradient(135deg, rgba(14,165,233,0.05), rgba(139,92,246,0.05))',
-        'gradient-card': 'linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02))',
       },
     },
   },
