@@ -11,7 +11,7 @@ import {
 
 export const metadata: Metadata = {
   title: "Resume",
-  description: "Marvin Chen — resume, experience, and qualifications.",
+  description: "Marvin Chen's resume, experience, and education.",
 };
 
 const RESUME_PDF_PATH = "/resume.pdf";
@@ -44,7 +44,7 @@ export default function Resume() {
         <div className="max-w-measure space-y-2">
           <h1 className="text-title text-ink">Resume</h1>
           <p className="text-body text-muted">
-            Education, experience, and qualifications. Last updated October 2025.
+            Education, experience, and projects. Last updated December 2026.
           </p>
         </div>
 
