@@ -34,7 +34,7 @@ export function Navbar() {
           </div>
         </div>
 
-        <div className="no-scrollbar -mx-6 flex items-center gap-x-5 overflow-x-auto px-6 sm:mx-0 sm:overflow-visible sm:px-0">
+        <div className="no-scrollbar -mx-6 flex items-center gap-x-3.5 overflow-x-auto px-6 sm:mx-0 sm:gap-x-5 sm:overflow-visible sm:px-0">
           {navItems.map(({ path, name }) => {
             const isActive = pathname === path;
             return (
@@ -42,7 +42,7 @@ export function Navbar() {
                 key={path}
                 href={path}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative inline-flex min-h-[40px] shrink-0 items-center whitespace-nowrap py-1 text-small transition-colors duration-150 sm:min-h-0 ${
+                className={`relative inline-flex min-h-[40px] shrink-0 items-center whitespace-nowrap py-1 text-meta sm:text-small transition-colors duration-150 sm:min-h-0 ${
                   isActive
                     ? "font-medium text-ink after:absolute after:inset-x-0 after:bottom-1 sm:after:-bottom-0.5 after:h-[1.5px] after:rounded-full after:bg-accent"
                     : "text-muted hover:text-ink"
