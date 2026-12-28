@@ -1,5 +1,5 @@
 import "./global.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Navbar } from "./components/nav";
@@ -8,6 +8,16 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import Footer from "./components/footer";
 import { ThemeProvider } from "./components/theme-switch";
 import { metaData } from "./config";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(metaData.baseUrl),
@@ -81,9 +91,27 @@ export default function RootLayout({
       </head>
       <body className="antialiased bg-canvas text-ink min-h-dvh">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <div className="flex min-h-dvh flex-col mx-auto w-full max-w-page px-6">
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-control focus:bg-ink focus:px-3 focus:py-2 focus:text-small focus:font-medium focus:text-canvas"
+          >
+            Skip to content
+          </a>
+          <div
+            className="flex min-h-dvh flex-col mx-auto w-full max-w-page"
+            style={{
+              paddingLeft: "max(1.5rem, env(safe-area-inset-left))",
+              paddingRight: "max(1.5rem, env(safe-area-inset-right))",
+            }}
+          >
             <Navbar />
-            <main className="flex-1 min-w-0 py-10 md:py-14">{children}</main>
+            <main
+              id="main-content"
+              tabIndex={-1}
+              className="flex-1 min-w-0 py-10 md:py-14 focus:outline-none"
+            >
+              {children}
+            </main>
             <Footer />
           </div>
           <Analytics />

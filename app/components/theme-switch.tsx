@@ -36,7 +36,7 @@ export const ThemeSwitch: React.FC = () => {
   if (!mounted) {
     return (
       <span
-        className="inline-flex size-8 items-center justify-center rounded-control text-muted"
+        className="inline-flex size-10 sm:size-8 items-center justify-center rounded-control text-muted"
         aria-hidden="true"
       >
         <FaCircleHalfStroke className="size-3.5" />
@@ -51,7 +51,7 @@ export const ThemeSwitch: React.FC = () => {
       aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
       title={`Switch to ${isDark ? "light" : "dark"} mode`}
       onClick={toggleTheme}
-      className="inline-flex size-8 items-center justify-center rounded-control border border-transparent text-muted transition-[color,background-color,border-color,transform] duration-150 ease-out hover:border-line hover:bg-surface-2 hover:text-ink active:scale-[0.95]"
+      className="inline-flex size-10 sm:size-8 items-center justify-center rounded-control border border-transparent text-muted transition-[color,background-color,border-color,transform] duration-150 ease-out hover:border-line hover:bg-surface-2 hover:text-ink active:scale-[0.95]"
     >
       <FaCircleHalfStroke
         className={`size-3.5 transition-transform duration-200 ease-out ${

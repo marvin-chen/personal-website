@@ -39,7 +39,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               aria-label={label}
               title={label}
-              className="inline-flex size-8 items-center justify-center rounded-control text-muted transition-[color,background-color,transform] duration-150 ease-out hover:bg-surface-2 hover:text-ink active:scale-[0.95]"
+              className="inline-flex size-10 sm:size-8 items-center justify-center rounded-control text-muted transition-[color,background-color,transform] duration-150 ease-out hover:bg-surface-2 hover:text-ink active:scale-[0.95]"
             >
               <Icon className="size-4" aria-hidden="true" />
             </a>

@@ -3,6 +3,13 @@
 import { useState } from "react";
 import { FaPaperPlane } from "react-icons/fa";
 
+interface FormErrors {
+  name?: string;
+  email?: string;
+  subject?: string;
+  message?: string;
+}
+
 export default function ContactForm() {
   const [formData, setFormData] = useState({
     name: "",
@@ -10,8 +17,11 @@ export default function ContactForm() {
     subject: "",
     message: "",
   });
+  const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
+  const [submitStatus, setSubmitStatus] = useState<
+    "idle" | "success" | "error"
+  >("idle");
 
   const contactEmail =
     process.env.NEXT_PUBLIC_CONTACT_EMAIL || "marvinchen@princeton.edu";
@@ -19,30 +29,44 @@ export default function ContactForm() {
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name as keyof FormErrors]) {
+      setErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
+  };
+
+  const validate = (): FormErrors => {
+    const next: FormErrors = {};
+    if (!formData.name.trim()) {
+      next.name = "Please enter your name.";
+    }
+    if (!formData.email.trim()) {
+      next.email = "Please enter your email address.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      next.email = "Please enter a valid email address.";
+    }
+    if (!formData.subject.trim()) {
+      next.subject = "Please add a subject.";
+    }
+    if (!formData.message.trim()) {
+      next.message = "Please enter a message.";
+    }
+    return next;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.name.trim()) {
-      alert("Please enter your name");
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      const firstInvalid = Object.keys(validationErrors)[0];
+      document.getElementById(firstInvalid)?.focus();
       return;
     }
 
-    if (!formData.email.trim()) {
-      alert("Please enter your email address");
-      return;
-    }
-
-    if (!formData.message.trim()) {
-      alert("Please enter a message");
-      return;
-    }
-
+    setErrors({});
     setIsSubmitting(true);
     setSubmitStatus("idle");
 
@@ -61,10 +85,10 @@ export default function ContactForm() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          subject: formData.subject,
-          message: formData.message,
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          subject: formData.subject.trim(),
+          message: formData.message.trim(),
         }),
       });
 
@@ -83,7 +107,11 @@ export default function ContactForm() {
 
   if (submitStatus === "success") {
     return (
-      <div className="rounded-card border border-line bg-surface p-6 sm:p-8 animate-state-in">
+      <div
+        role="status"
+        aria-live="polite"
+        className="rounded-card border border-line bg-surface p-6 sm:p-8 animate-state-in"
+      >
         <h2 id="contact-heading" className="text-heading text-ink mb-2">
           Message sent
         </h2>
@@ -121,45 +149,71 @@ export default function ContactForm() {
 
       <form
         onSubmit={handleSubmit}
+        noValidate
         className="rounded-card border border-line bg-surface p-5 sm:p-6 space-y-5"
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="space-y-1.5">
+          <div className="space-y-1.5 min-w-0">
             <label
               htmlFor="name"
               className="block text-meta font-medium text-ink"
             >
-              Name <span className="text-danger">*</span>
+              Name{" "}
+              <span className="text-danger" aria-hidden="true">
+                *
+              </span>
             </label>
             <input
               type="text"
               id="name"
               name="name"
+              autoComplete="name"
+              enterKeyHint="next"
               value={formData.name}
               onChange={handleChange}
               required
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={errors.name ? "name-error" : undefined}
               className="input-field"
               placeholder="Your full name"
             />
+            {errors.name && (
+              <p id="name-error" role="alert" className="text-caption text-danger">
+                {errors.name}
+              </p>
+            )}
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-1.5 min-w-0">
             <label
               htmlFor="email"
               className="block text-meta font-medium text-ink"
             >
-              Email <span className="text-danger">*</span>
+              Email{" "}
+              <span className="text-danger" aria-hidden="true">
+                *
+              </span>
             </label>
             <input
               type="email"
               id="email"
               name="email"
+              autoComplete="email"
+              spellCheck={false}
+              enterKeyHint="next"
               value={formData.email}
               onChange={handleChange}
               required
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? "email-error" : undefined}
               className="input-field"
               placeholder="your.email@example.com"
             />
+            {errors.email && (
+              <p id="email-error" role="alert" className="text-caption text-danger">
+                {errors.email}
+              </p>
+            )}
           </div>
         </div>
 
@@ -168,18 +222,29 @@ export default function ContactForm() {
             htmlFor="subject"
             className="block text-meta font-medium text-ink"
           >
-            Subject
+            Subject{" "}
+            <span className="text-danger" aria-hidden="true">
+              *
+            </span>
           </label>
           <input
             type="text"
             id="subject"
             name="subject"
+            enterKeyHint="next"
             value={formData.subject}
             onChange={handleChange}
             required
-            className="w-full rounded-control border border-line-strong bg-canvas px-3 py-2 text-small text-ink placeholder:text-muted"
+            aria-invalid={Boolean(errors.subject)}
+            aria-describedby={errors.subject ? "subject-error" : undefined}
+            className="input-field"
             placeholder="What would you like to discuss?"
           />
+          {errors.subject && (
+            <p id="subject-error" role="alert" className="text-caption text-danger">
+              {errors.subject}
+            </p>
+          )}
         </div>
 
         <div className="space-y-1.5">
@@ -187,7 +252,10 @@ export default function ContactForm() {
             htmlFor="message"
             className="block text-meta font-medium text-ink"
           >
-            Message <span className="text-danger">*</span>
+            Message{" "}
+            <span className="text-danger" aria-hidden="true">
+              *
+            </span>
           </label>
           <textarea
             id="message"
@@ -196,15 +264,23 @@ export default function ContactForm() {
             onChange={handleChange}
             required
             rows={5}
-              className="input-field resize-y"
+            aria-invalid={Boolean(errors.message)}
+            aria-describedby={errors.message ? "message-error" : undefined}
+            className="input-field resize-y"
             placeholder="Tell me about your project, idea, or just say hello."
           />
+          {errors.message && (
+            <p id="message-error" role="alert" className="text-caption text-danger">
+              {errors.message}
+            </p>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
           <button
             type="submit"
             disabled={isSubmitting}
+            aria-busy={isSubmitting}
             className="btn-primary"
           >
             <FaPaperPlane className="size-3.5" aria-hidden="true" />
@@ -213,7 +289,10 @@ export default function ContactForm() {
         </div>
 
         {submitStatus === "error" && (
-          <div className="rounded-control border border-danger/30 bg-danger/5 p-3.5 text-small text-danger animate-state-in">
+          <div
+            role="alert"
+            className="rounded-control border border-danger/30 bg-danger/5 p-3.5 text-small text-danger animate-state-in"
+          >
             <p className="mb-1.5">
               There was an issue submitting your message.
             </p>

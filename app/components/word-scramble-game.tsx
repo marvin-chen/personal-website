@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FaRedo, FaLightbulb } from "react-icons/fa";
 
 interface WordData {
@@ -34,14 +34,25 @@ export default function WordScrambleGame() {
   const [isCorrect, setIsCorrect] = useState(false);
   const [gameComplete, setGameComplete] = useState(false);
   const [usedWords, setUsedWords] = useState<string[]>([]);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const scrambleWord = (word: string): string => {
     const letters = word.split("");
-    for (let i = letters.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [letters[i], letters[j]] = [letters[j], letters[i]];
+    for (let attempt = 0; attempt < 6; attempt++) {
+      for (let i = letters.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [letters[i], letters[j]] = [letters[j], letters[i]];
+      }
+      const candidate = letters.join("");
+      if (candidate !== word) return candidate;
     }
-    return letters.join("");
+    return letters.reverse().join("");
   };
 
   const getRandomWord = (excluded: string[]): WordData => {
@@ -61,6 +72,7 @@ export default function WordScrambleGame() {
   };
 
   const initializeGame = () => {
+    if (timerRef.current) clearTimeout(timerRef.current);
     setScore(0);
     setAttempts(0);
     setGameStarted(true);
@@ -70,7 +82,7 @@ export default function WordScrambleGame() {
   };
 
   const checkAnswer = () => {
-    if (!currentWord) return;
+    if (!currentWord || !userGuess.trim()) return;
 
     const nextAttempts = attempts + 1;
     setAttempts(nextAttempts);
@@ -79,7 +91,7 @@ export default function WordScrambleGame() {
       setIsCorrect(true);
       setScore((prev) => prev + 1);
 
-      setTimeout(() => {
+      timerRef.current = setTimeout(() => {
         if (nextAttempts >= 5) {
           setGameComplete(true);
         } else {
@@ -92,6 +104,7 @@ export default function WordScrambleGame() {
   };
 
   const skipWord = () => {
+    if (timerRef.current) clearTimeout(timerRef.current);
     const nextAttempts = attempts + 1;
     setAttempts(nextAttempts);
     if (nextAttempts >= 5) {
@@ -110,7 +123,7 @@ export default function WordScrambleGame() {
   return (
     <div className="rounded-card border border-line bg-surface p-6 space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1">
           <h3 className="text-body font-semibold text-ink">
             Tech Word Scramble
           </h3>
@@ -129,7 +142,7 @@ export default function WordScrambleGame() {
             Start Game
           </button>
         ) : (
-          <div className="flex shrink-0 items-center gap-4 text-meta text-muted tabular-nums">
+          <div className="flex shrink-0 flex-wrap items-center gap-4 text-meta text-muted tabular-nums">
             <span>
               Score <strong className="font-mono text-ink">{score}</strong>
             </span>
@@ -152,7 +165,11 @@ export default function WordScrambleGame() {
       </div>
 
       {gameComplete && (
-        <div className="rounded-control border border-success/30 bg-success/5 p-5 space-y-1 animate-state-in">
+        <div
+          role="status"
+          aria-live="polite"
+          className="rounded-control border border-success/30 bg-success/5 p-5 space-y-1 animate-state-in"
+        >
           <p className="text-body font-semibold text-ink">
             Game Complete — {score}/5
           </p>
@@ -167,9 +184,13 @@ export default function WordScrambleGame() {
       {gameStarted && !gameComplete && currentWord && (
         <div className="space-y-4">
           {isCorrect ? (
-            <div className="rounded-control border border-success/30 bg-success/5 p-5 animate-state-in">
+            <div
+              role="status"
+              aria-live="polite"
+              className="rounded-control border border-success/30 bg-success/5 p-5 animate-state-in"
+            >
               <p className="text-small font-medium text-success">Correct</p>
-              <p className="mt-1 font-mono text-heading text-ink">
+              <p className="mt-1 font-mono text-heading text-ink break-words">
                 {currentWord.word}
               </p>
             </div>
@@ -179,18 +200,22 @@ export default function WordScrambleGame() {
                 <span className="inline-block rounded-control border border-line bg-surface px-2 py-0.5 text-caption text-muted">
                   {currentWord.category}
                 </span>
-                <p className="font-mono text-title tracking-widest text-ink">
+                <p className="font-mono text-title tracking-widest text-ink break-all">
                   {scrambledWord}
                 </p>
               </div>
 
               {showHint && (
-                <div className="flex items-start gap-2 rounded-control border border-line bg-canvas px-3.5 py-2.5 text-small text-body animate-state-in">
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="flex items-start gap-2 rounded-control border border-line bg-canvas px-3.5 py-2.5 text-small text-body animate-state-in"
+                >
                   <FaLightbulb
                     className="mt-0.5 size-3.5 shrink-0 text-accent"
                     aria-hidden="true"
                   />
-                  <p>
+                  <p className="min-w-0">
                     <span className="font-medium text-ink">Hint:</span>{" "}
                     {currentWord.hint}
                   </p>
@@ -203,10 +228,13 @@ export default function WordScrambleGame() {
                   value={userGuess}
                   onChange={(e) => setUserGuess(e.target.value)}
                   onKeyDown={handleKeyDown}
+                  autoComplete="off"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  enterKeyHint="done"
                   placeholder="Type your answer..."
-                  aria-label="Your guess"
+                  aria-label="Unscrambled word"
                   className="input-field flex-1"
-                  autoFocus
                 />
                 <div className="flex items-center gap-2">
                   <button
