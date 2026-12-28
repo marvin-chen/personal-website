@@ -27,10 +27,25 @@ export function Navbar() {
             href="/"
             className="inline-flex items-center gap-2 text-small font-semibold tracking-tight text-ink transition-opacity duration-150 hover:opacity-75"
           >
-            <span
-              className="size-2 rounded-full bg-accent"
+            <svg
+              className="size-[18px] shrink-0"
+              viewBox="0 0 32 32"
+              fill="none"
               aria-hidden="true"
-            />
+            >
+              <path
+                d="M7 24V9L16 18L25 9V24"
+                className="stroke-accent"
+                strokeWidth="2.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <circle cx="7" cy="24" r="2.8" className="fill-ink" />
+              <circle cx="7" cy="9" r="2.8" className="fill-accent" />
+              <circle cx="16" cy="18" r="3" className="fill-accent" />
+              <circle cx="25" cy="9" r="2.8" className="fill-accent" />
+              <circle cx="25" cy="24" r="2.8" className="fill-ink" />
+            </svg>
             {metaData.name}
           </Link>
           <div className="sm:hidden">
