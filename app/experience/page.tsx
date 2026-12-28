@@ -16,7 +16,7 @@ const experiences = [
     type: "Technology",
     description:
       "AMER Retail Omnisales Technology Team. Streamlined legacy POS integrations by producing technical documentation for 5+ interconnected systems. Piloted clienteling prototypes, streamlining online-to-offline customer flow for 3+ retail locations.",
-    techStack: ["Confluence", "POS Systems (Retail Tech)", "React", "Node.js"],
+    techStack: ["Confluence", "React", "Node.js"],
   },
   {
     title: "Computer Science Undergraduate Course Assistant",
@@ -43,7 +43,7 @@ const experiences = [
     type: "Research",
     description:
       "Performed research and data analysis, compiled salary benchmark reports using Tableau/Excel. Analyzed market trends and compensation data.",
-    techStack: ["Tableau", "Excel"],
+    techStack: ["Tableau"],
   },
 ];
 

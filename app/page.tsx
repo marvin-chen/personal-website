@@ -12,7 +12,7 @@ const skills = [
     items: ["TensorFlow", "PyTorch", "Scikit-learn"],
   },
   { name: "Web Development", items: ["React", "Next.js", "Node.js"] },
-  { name: "Data Analysis", items: ["Pandas", "NumPy", "Matplotlib"] },
+  { name: "Data Analysis", items: ["Pandas", "NumPy"] },
 ];
 
 export default function Page() {

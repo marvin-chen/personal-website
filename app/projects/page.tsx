@@ -31,7 +31,7 @@ const projects = [
     title: "Pokémon Classifier",
     description:
       "Novel multimodal neural network that combines image recognition and numerical data analysis to accurately classify Pokémon species.",
-    techStack: ["Matplotlib", "Scikit-learn", "Python", "TensorFlow"],
+    techStack: ["Scikit-learn", "Python", "TensorFlow"],
     github: "https://github.com/marvin-chen/cos-independent-work",
     category: "Machine Learning",
   },
