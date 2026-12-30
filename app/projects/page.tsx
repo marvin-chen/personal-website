@@ -4,6 +4,7 @@ import { FaGithub } from "react-icons/fa";
 import { SiPokemon } from "react-icons/si";
 import { socialLinks } from "../config";
 import { TechChip } from "../components/tech-chip";
+import { ScrollReveal } from "../components/scroll-reveal";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -135,20 +136,22 @@ export default function Projects() {
         ))}
       </ul>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-        <p className="text-small text-muted">
-          Want to see more or collaborate on something? Check out my GitHub.
-        </p>
-        <a
-          href={socialLinks.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-secondary"
-        >
-          <FaGithub className="size-4" aria-hidden="true" />
-          Explore More on GitHub
-        </a>
-      </div>
+      <ScrollReveal>
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <p className="text-small text-muted">
+            Want to see more or collaborate on something? Check out my GitHub.
+          </p>
+          <a
+            href={socialLinks.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-secondary"
+          >
+            <FaGithub className="size-4" aria-hidden="true" />
+            Explore More on GitHub
+          </a>
+        </div>
+      </ScrollReveal>
     </div>
   );
 }

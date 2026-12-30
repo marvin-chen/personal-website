@@ -2,6 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { SiPokemon } from "react-icons/si";
+import { ScrollReveal } from "../components/scroll-reveal";
 
 export const metadata: Metadata = {
   title: "Fun",
@@ -72,21 +73,25 @@ export default function Fun() {
         ))}
       </dl>
 
-      <section aria-labelledby="game-heading" className="space-y-4">
-        <h2 id="game-heading" className="text-heading text-ink">
-          Let&apos;s Play a Game
-        </h2>
-        <WordScrambleGame />
-      </section>
+      <ScrollReveal>
+        <section aria-labelledby="game-heading" className="space-y-4">
+          <h2 id="game-heading" className="text-heading text-ink">
+            Let&apos;s Play a Game
+          </h2>
+          <WordScrambleGame />
+        </section>
+      </ScrollReveal>
 
-      <figure className="border-l-2 border-accent pl-5 py-1 max-w-measure">
-        <blockquote className="text-lead text-ink">
-          &ldquo;The best way to predict the future is to create it.&rdquo;
-        </blockquote>
-        <figcaption className="mt-2 text-meta text-muted">
-          Peter Drucker
-        </figcaption>
-      </figure>
+      <ScrollReveal>
+        <figure className="border-l-2 border-accent pl-5 py-1 max-w-measure">
+          <blockquote className="text-lead text-ink">
+            &ldquo;The best way to predict the future is to create it.&rdquo;
+          </blockquote>
+          <figcaption className="mt-2 text-meta text-muted">
+            Peter Drucker
+          </figcaption>
+        </figure>
+      </ScrollReveal>
     </div>
   );
 }

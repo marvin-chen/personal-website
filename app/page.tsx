@@ -3,6 +3,7 @@ import Link from "next/link";
 import { socialLinks } from "./config";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import ContactForm from "./components/contact-form";
+import { ScrollReveal } from "./components/scroll-reveal";
 
 const selectedExperience = [
   {
@@ -162,46 +163,55 @@ export default function Page() {
       </section>
 
       {/* Selected Projects */}
-      <section
-        aria-labelledby="selected-projects-heading"
-        className="border-t border-line pt-10"
-      >
-        <div className="mb-5 flex items-baseline justify-between gap-4">
-          <h2 id="selected-projects-heading" className="text-heading text-ink">
-            Projects
-          </h2>
-          <Link href="/projects" className="link-inline text-small">
-            All projects
-          </Link>
-        </div>
+      <ScrollReveal>
+        <section
+          aria-labelledby="selected-projects-heading"
+          className="border-t border-line pt-10"
+        >
+          <div className="mb-5 flex items-baseline justify-between gap-4">
+            <h2 id="selected-projects-heading" className="text-heading text-ink">
+              Projects
+            </h2>
+            <Link href="/projects" className="link-inline text-small">
+              All projects
+            </Link>
+          </div>
 
-        <ul className="divide-y divide-line border-t border-b border-line">
-          {selectedProjects.map((project) => (
-            <li key={project.title} className="py-4 space-y-1">
-              <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
-                <p className="text-small text-ink">
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link-inline font-medium"
-                  >
-                    {project.title}
-                  </a>
-                  <span className="text-muted"> · </span>
-                  <span className="text-meta text-accent">{project.category}</span>
-                </p>
-              </div>
-              <p className="text-small text-muted">{project.summary}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+          <ul className="divide-y divide-line border-t border-b border-line">
+            {selectedProjects.map((project) => (
+              <li key={project.title} className="py-4 space-y-1">
+                <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
+                  <p className="text-small text-ink">
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-inline font-medium"
+                    >
+                      {project.title}
+                    </a>
+                    <span className="text-muted"> · </span>
+                    <span className="text-meta text-accent">
+                      {project.category}
+                    </span>
+                  </p>
+                </div>
+                <p className="text-small text-muted">{project.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </ScrollReveal>
 
       {/* Contact */}
-      <section aria-labelledby="contact-heading" className="border-t border-line pt-10">
-        <ContactForm />
-      </section>
+      <ScrollReveal>
+        <section
+          aria-labelledby="contact-heading"
+          className="border-t border-line pt-10"
+        >
+          <ContactForm />
+        </section>
+      </ScrollReveal>
     </div>
   );
 }

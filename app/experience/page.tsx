@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { TechChip } from "../components/tech-chip";
+import { ScrollReveal } from "../components/scroll-reveal";
 
 export const metadata: Metadata = {
   title: "Experience",
@@ -106,20 +107,22 @@ export default function Experience() {
         ))}
       </ol>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-        <p className="text-small text-muted">
-          Always happy to chat about interesting engineering problems or new
-          ideas.
-        </p>
-        <div className="flex flex-wrap items-center gap-3">
-          <Link href="/resume" className="btn-primary">
-            View Full Resume
-          </Link>
-          <Link href="/projects" className="btn-secondary">
-            See Projects
-          </Link>
+      <ScrollReveal>
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <p className="text-small text-muted">
+            Always happy to chat about interesting engineering problems or new
+            ideas.
+          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href="/resume" className="btn-primary">
+              View Full Resume
+            </Link>
+            <Link href="/projects" className="btn-secondary">
+              See Projects
+            </Link>
+          </div>
         </div>
-      </div>
+      </ScrollReveal>
     </div>
   );
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { FaDownload } from "react-icons/fa";
 import { TechChip } from "../components/tech-chip";
+import { ScrollReveal } from "../components/scroll-reveal";
 
 export const metadata: Metadata = {
   title: "About",
@@ -55,71 +56,75 @@ export default function About() {
         </p>
       </section>
 
-      <section aria-labelledby="skills-heading" className="border-t border-line pt-10">
-        <h2 id="skills-heading" className="text-heading text-ink mb-6">
-          Technical Skills
-        </h2>
+      <ScrollReveal>
+        <section aria-labelledby="skills-heading" className="border-t border-line pt-10">
+          <h2 id="skills-heading" className="text-heading text-ink mb-6">
+            Technical Skills
+          </h2>
 
-        <dl className="divide-y divide-line border-t border-b border-line">
-          {skills.map((skill) => (
-            <div
-              key={skill.name}
-              className="grid grid-cols-1 gap-2 py-3.5 sm:grid-cols-3 sm:items-center sm:gap-4"
-            >
-              <dt className="flex items-center gap-2 text-small font-medium text-ink">
-                <span
-                  className="size-1.5 shrink-0 rounded-full bg-accent/80"
-                  aria-hidden="true"
-                />
-                {skill.name}
-              </dt>
-              <dd className="sm:col-span-2">
-                <ul className="flex flex-wrap gap-1.5">
-                  {skill.items.map((item) => (
-                    <li key={item}>
-                      <TechChip name={item} />
-                    </li>
-                  ))}
-                </ul>
-              </dd>
+          <dl className="divide-y divide-line border-t border-b border-line">
+            {skills.map((skill) => (
+              <div
+                key={skill.name}
+                className="grid grid-cols-1 gap-2 py-3.5 sm:grid-cols-3 sm:items-center sm:gap-4"
+              >
+                <dt className="flex items-center gap-2 text-small font-medium text-ink">
+                  <span
+                    className="size-1.5 shrink-0 rounded-full bg-accent/80"
+                    aria-hidden="true"
+                  />
+                  {skill.name}
+                </dt>
+                <dd className="sm:col-span-2">
+                  <ul className="flex flex-wrap gap-1.5">
+                    {skill.items.map((item) => (
+                      <li key={item}>
+                        <TechChip name={item} />
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <section
+          id="resume"
+          aria-labelledby="resume-heading"
+          className="border-t border-line pt-10 scroll-mt-8"
+        >
+          <div className="flex flex-col gap-5 rounded-card border border-line bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-1">
+              <h2 id="resume-heading" className="text-heading text-ink">
+                Resume
+              </h2>
+              <p className="text-small text-body">
+                A full overview of my experience, education, and projects.
+              </p>
+              <p className="text-caption text-muted">
+                Last updated: December 2026
+              </p>
             </div>
-          ))}
-        </dl>
-      </section>
 
-      <section
-        id="resume"
-        aria-labelledby="resume-heading"
-        className="border-t border-line pt-10 scroll-mt-8"
-      >
-        <div className="flex flex-col gap-5 rounded-card border border-line bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1">
-            <h2 id="resume-heading" className="text-heading text-ink">
-              Resume
-            </h2>
-            <p className="text-small text-body">
-              A full overview of my experience, education, and projects.
-            </p>
-            <p className="text-caption text-muted">
-              Last updated: December 2026
-            </p>
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <Link href="/resume" className="btn-primary">
+                View Resume
+              </Link>
+              <a
+                href={RESUME_PDF_PATH}
+                download="Marvin_Chen_Resume.pdf"
+                className="btn-secondary"
+              >
+                <FaDownload className="size-3.5" aria-hidden="true" />
+                Download PDF
+              </a>
+            </div>
           </div>
-
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <Link href="/resume" className="btn-primary">
-              View Resume
-            </Link>
-            <a
-              href={RESUME_PDF_PATH}
-              download="Marvin_Chen_Resume.pdf"
-              className="btn-secondary"
-            >
-              <FaDownload className="size-3.5" aria-hidden="true" />
-              Download PDF
-            </a>
-          </div>
-        </div>
-      </section>
+        </section>
+      </ScrollReveal>
     </div>
   );
 }
