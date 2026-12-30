@@ -55,7 +55,7 @@ const extracurriculars = [
 
 const stats = [
   { value: "6+", label: "Organizations" },
-  { value: "200+", label: "Students Impacted" },
+  { value: "1000+", label: "Students Impacted" },
 ];
 
 export default function Extracurriculars() {

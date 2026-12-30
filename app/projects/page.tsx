@@ -15,7 +15,6 @@ export const metadata: Metadata = {
 const projects = [
   {
     title: "Prior-Auth MCP Agent",
-    date: "Dec 2026 - Present",
     description:
       "A healthcare prior-authorization agent that cross-checks clinical notes against CMS coverage policies and ICD-10 codes.",
     techStack: ["Python", "Anthropic SDK", "Pydantic", "Pytest"],
@@ -24,7 +23,6 @@ const projects = [
   },
   {
     title: "Little Spectrum",
-    date: "Oct 2026 - Present",
     description:
       "A full-stack multiplayer platform running six games on a shared engine.",
     techStack: ["TypeScript", "Next.js", "Supabase", "PostgreSQL"],
@@ -79,8 +77,7 @@ export default function Projects() {
       <header className="max-w-measure space-y-2 animate-reveal-lead">
         <h1 className="text-title text-ink">Projects</h1>
         <p className="text-body text-muted">
-          Things I&apos;ve built across AI systems, full-stack web apps, machine
-          learning, and campus tools.
+          Things I&apos;ve built across AI agents, full-stack web apps, machine learning, and campus tools.
         </p>
       </header>
 

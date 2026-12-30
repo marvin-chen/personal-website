@@ -15,7 +15,7 @@ const experiences = [
     title: "Software Engineer",
     company: "Color Health",
     date: "Jul 2026 - Present",
-    type: "Customer Operations, San Francisco",
+    type: "Customer Operations (Platform) Team",
     description:
       "Built an internal eligibility configuration tool that cut account setup time by 90% as enterprise accounts grew from 50+ to 150+, and designed a preprocessing pipeline for multi-client health plan feeds. Also created custom Claude Code Skills for automated diff analysis and same-day PR reviews.",
     techStack: ["Python", "TypeScript", "React", "PostgreSQL", "Claude"],
@@ -24,7 +24,7 @@ const experiences = [
     title: "Information Technology Intern",
     company: "L'Oréal",
     date: "Jun 2025 - Aug 2025",
-    type: "Retail Technology, Berkeley Heights",
+    type: "Retail Technology Team",
     description:
       "Documented integration patterns for a legacy POS system connecting to 5+ third-party APIs, and built interactive React clienteling prototypes tested in store demos with Aesop and Kiehl's teams.",
     techStack: ["Confluence", "React", "Node.js"],
@@ -33,7 +33,7 @@ const experiences = [
     title: "Computer Science Undergraduate Course Assistant",
     company: "Princeton University",
     date: "Sep 2023 - May 2026",
-    type: "Academic, Princeton",
+    type: "Intro CS & Advanced Programming Techniques",
     description:
       "Mentored 300+ students across Intro CS and Advanced Programming Techniques, walking through core concepts and debugging strategies while helping refine automated grading scripts and rubrics.",
     techStack: ["Java", "Python", "HTML/CSS", "JavaScript"],
@@ -42,7 +42,7 @@ const experiences = [
     title: "Trading System Development Intern",
     company: "Mirae Asset Securities",
     date: "Jun 2024 - Aug 2024",
-    type: "Quant Algo Team, Seoul",
+    type: "Quant Algo Team",
     description:
       "Reduced critical-path latency by 15% in a C++ high-frequency trading platform by profiling production bottlenecks with GDB and removing unnecessary dynamic memory allocations.",
     techStack: ["C++"],
@@ -51,7 +51,7 @@ const experiences = [
     title: "Business Fellow",
     company: "Alariss Global",
     date: "Winter 2023",
-    type: "Research",
+    type: "B2B Research",
     description:
       "Researched market and compensation trends and compiled salary benchmark reports using Tableau and Excel.",
     techStack: ["Tableau"],

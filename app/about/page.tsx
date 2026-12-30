@@ -37,7 +37,7 @@ export default function About() {
       <header className="max-w-measure space-y-2 animate-reveal-lead">
         <h1 className="text-title text-ink">About Me</h1>
         <p className="text-lead text-muted">
-          Hi, I&apos;m Marvin. I love building thoughtful software that makes
+          Hi, I&apos;m Marvin! I love building thoughtful software that makes
           everyday workflows simpler and faster.
         </p>
       </header>
@@ -52,7 +52,8 @@ export default function About() {
         </p>
         <p>
           Outside of work, I enjoy tinkering with AI agents and side projects,
-          and keeping up with LLMs, developer tools, and full-stack engineering.
+          and keeping up with LLMs, developer tools, and full-stack engineering. 
+          Also a huge foodie, ask me for food or matcha recs in SF!
         </p>
       </section>
 
