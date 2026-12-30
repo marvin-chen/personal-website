@@ -43,16 +43,15 @@ export default function About() {
 
       <section className="max-w-measure space-y-4 text-body text-body animate-reveal-body">
         <p>
-          After graduating, I moved to San Francisco and joined{" "}
+          After graduating, I returned home to San Francisco and joined{" "}
           <strong className="font-medium text-ink">Color Health</strong> full
-          time as a Software Engineer on the Customer Operations team. I work on
-          internal tools, data pipelines, and developer workflows that help our
-          operations teams scale smoothly.
+          time as a Software Engineer on the Customer Operations team. I build
+          internal tools, data pipelines, and workflows that help our operations
+          teams scale.
         </p>
         <p>
           Outside of work, I enjoy tinkering with AI agents and side projects,
-          contributing to open source, and keeping up with what&apos;s happening
-          across LLMs, developer tools, and full-stack engineering.
+          and keeping up with LLMs, developer tools, and full-stack engineering.
         </p>
       </section>
 

@@ -16,7 +16,7 @@ const experiences = [
     date: "Jul 2026 - Present",
     type: "Customer Operations, San Francisco",
     description:
-      "Owned an internal eligibility configuration tool from design to launch, cutting account setup time by 90% (10 minutes to under 1 minute) as enterprise accounts grew from 50+ to 150+. Designed a preprocessing pipeline to split multi-client health plan eligibility files into isolated feeds, removing ingestion routing errors, and built custom Claude Code Skills for automated diff analysis and same-day PR reviews.",
+      "Built an internal eligibility configuration tool that cut account setup time by 90% as enterprise accounts grew from 50+ to 150+, and designed a preprocessing pipeline for multi-client health plan feeds. Also created custom Claude Code Skills for automated diff analysis and same-day PR reviews.",
     techStack: ["Python", "TypeScript", "React", "PostgreSQL", "Claude"],
   },
   {
@@ -25,7 +25,7 @@ const experiences = [
     date: "Jun 2025 - Aug 2025",
     type: "Retail Technology, Berkeley Heights",
     description:
-      "Wrote integration patterns and developer documentation for a legacy POS system connecting to 5+ third-party APIs, helping engineers ramp up faster with fewer integration errors. Built interactive React clienteling prototypes (projected +10% online-to-offline engagement) and ran in-person store demos and UAT with Aesop and Kiehl's teams.",
+      "Documented integration patterns for a legacy POS system connecting to 5+ third-party APIs, and built interactive React clienteling prototypes tested in store demos with Aesop and Kiehl's teams.",
     techStack: ["Confluence", "React", "Node.js"],
   },
   {

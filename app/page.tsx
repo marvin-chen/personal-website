@@ -9,22 +9,19 @@ const selectedExperience = [
     role: "Software Engineer",
     company: "Color Health",
     date: "Jul 2026 - Present",
-    summary:
-      "Building internal eligibility tools and data pipelines for the Customer Operations team in San Francisco.",
+    summary: "Internal eligibility tools and data pipelines for Customer Operations.",
   },
   {
     role: "Information Technology Intern",
     company: "L'Oréal",
     date: "Jun - Aug 2025",
-    summary:
-      "Worked on retail POS integrations and built interactive React clienteling prototypes for Aesop and Kiehl's stores.",
+    summary: "Retail POS integrations and React clienteling prototypes for Aesop and Kiehl's.",
   },
   {
     role: "Trading System Development Intern",
     company: "Mirae Asset Securities",
     date: "Jun - Aug 2024",
-    summary:
-      "Cut critical-path latency by 15% in a C++ high-frequency trading platform in Seoul.",
+    summary: "C++ critical-path latency optimization for a high-frequency trading platform.",
   },
 ];
 
@@ -32,22 +29,19 @@ const selectedProjects = [
   {
     title: "Prior-Auth MCP Agent",
     category: "AI & Healthcare",
-    summary:
-      "Healthcare prior-authorization agent cross-checking clinical notes against CMS coverage policies.",
+    summary: "Prior-authorization agent cross-checking clinical notes against CMS policies.",
     href: "https://github.com/marvin-chen/prior-auth-mcp",
   },
   {
     title: "Little Spectrum",
     category: "Full-Stack Platform",
-    summary:
-      "Full-stack multiplayer web platform running six games on a shared engine.",
+    summary: "Multiplayer web platform running six games on a shared engine.",
     href: "https://github.com/marvin-chen/little-spectrum",
   },
   {
     title: "Hoagie Mail",
     category: "Communication System",
-    summary:
-      "Official campus email distribution system serving 5,000+ students at Princeton.",
+    summary: "Campus email distribution system serving 5,000+ Princeton students.",
     href: "https://github.com/HoagieClub/mail",
   },
 ];
@@ -66,7 +60,7 @@ export default function Page() {
           </div>
 
           <p className="text-body text-body">
-            I graduated from{" "}
+            Born and raised in San Francisco, I graduated from{" "}
             <strong className="font-medium text-ink">
               Princeton University
             </strong>{" "}
@@ -75,8 +69,7 @@ export default function Page() {
             and minors in{" "}
             <strong className="font-medium text-ink">Finance</strong> and{" "}
             <strong className="font-medium text-ink">East Asian Studies</strong>.
-            These days I live in San Francisco and work full time as a software
-            engineer at{" "}
+            Now I&apos;m back home working full time as a software engineer at{" "}
             <strong className="font-medium text-ink">Color Health</strong>.{" "}
             <Link href="/about" className="link-inline text-small">
               More about me
