@@ -70,39 +70,44 @@ export default function Experience() {
       </header>
 
       <ol className="divide-y divide-line border-t border-b border-line animate-reveal-body">
-        {experiences.map((exp) => (
-          <li key={`${exp.company}-${exp.title}`} className="py-7 space-y-3">
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-              <div className="min-w-0">
-                <h2 className="text-heading text-ink">{exp.title}</h2>
-                <p className="text-small text-muted">
-                  <span className="font-medium text-accent">{exp.company}</span>
-                  {" / "}
-                  {exp.type}
-                </p>
+        {experiences.map((exp, index) => (
+          <li key={`${exp.company}-${exp.title}`} className="py-7">
+            <ScrollReveal delay={index > 0 ? 40 : 0} className="space-y-3">
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                <div className="min-w-0">
+                  <h2 className="text-heading text-ink">{exp.title}</h2>
+                  <p className="text-small text-muted">
+                    <span className="font-medium text-accent">{exp.company}</span>
+                    {" / "}
+                    {exp.type}
+                  </p>
+                </div>
+                <time
+                  className={`shrink-0 font-mono text-meta tabular-nums ${
+                    exp.date.includes("Present")
+                      ? "font-medium text-accent"
+                      : "text-muted"
+                  }`}
+                >
+                  {exp.date}
+                </time>
               </div>
-              <time
-                className={`shrink-0 font-mono text-meta tabular-nums ${
-                  exp.date.includes("Present")
-                    ? "font-medium text-accent"
-                    : "text-muted"
-                }`}
+
+              <p className="max-w-measure text-body text-body">
+                {exp.description}
+              </p>
+
+              <ul
+                className="flex flex-wrap gap-1.5 pt-1"
+                aria-label="Technologies used"
               >
-                {exp.date}
-              </time>
-            </div>
-
-            <p className="max-w-measure text-body text-body">
-              {exp.description}
-            </p>
-
-            <ul className="flex flex-wrap gap-1.5 pt-1" aria-label="Technologies used">
-              {exp.techStack.map((tech) => (
-                <li key={tech}>
-                  <TechChip name={tech} />
-                </li>
-              ))}
-            </ul>
+                {exp.techStack.map((tech) => (
+                  <li key={tech}>
+                    <TechChip name={tech} />
+                  </li>
+                ))}
+              </ul>
+            </ScrollReveal>
           </li>
         ))}
       </ol>

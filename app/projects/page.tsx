@@ -85,53 +85,58 @@ export default function Projects() {
       </header>
 
       <ul className="divide-y divide-line border-t border-b border-line animate-reveal-body">
-        {projects.map((project) => (
-          <li key={project.title} className="py-7 space-y-3">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-              <div className="min-w-0">
-                <div className="flex items-center gap-2.5">
-                  <h2 className="text-heading text-ink">{project.title}</h2>
-                  {project.title === "Pokémon Classifier" && (
-                    <SiPokemon
-                      className="size-10 shrink-0 text-[#2A75BB] dark:text-[#FFCB05]"
-                      aria-hidden="true"
-                    />
-                  )}
+        {projects.map((project, index) => (
+          <li key={project.title} className="py-7">
+            <ScrollReveal delay={index > 0 ? 40 : 0} className="space-y-3">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2.5">
+                    <h2 className="text-heading text-ink">{project.title}</h2>
+                    {project.title === "Pokémon Classifier" && (
+                      <SiPokemon
+                        className="size-10 shrink-0 text-[#2A75BB] dark:text-[#FFCB05]"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </div>
+                  <p className="text-meta font-medium text-accent">
+                    {project.category}
+                    {project.date ? (
+                      <span className="font-normal text-muted">
+                        {" · "}
+                        {project.date}
+                      </span>
+                    ) : null}
+                  </p>
                 </div>
-                <p className="text-meta font-medium text-accent">
-                  {project.category}
-                  {project.date ? (
-                    <span className="font-normal text-muted">
-                      {" · "}
-                      {project.date}
-                    </span>
-                  ) : null}
-                </p>
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-inline inline-flex shrink-0 items-center gap-1.5 text-small font-medium"
+                  >
+                    <FaGithub className="size-3.5" aria-hidden="true" />
+                    Source
+                  </a>
+                )}
               </div>
-              {project.github && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-inline inline-flex shrink-0 items-center gap-1.5 text-small font-medium"
-                >
-                  <FaGithub className="size-3.5" aria-hidden="true" />
-                  Source
-                </a>
-              )}
-            </div>
 
-            <p className="max-w-measure text-body text-body">
-              {project.description}
-            </p>
+              <p className="max-w-measure text-body text-body">
+                {project.description}
+              </p>
 
-            <ul className="flex flex-wrap gap-1.5 pt-1" aria-label="Technology stack">
-              {project.techStack.map((tech) => (
-                <li key={tech}>
-                  <TechChip name={tech} />
-                </li>
-              ))}
-            </ul>
+              <ul
+                className="flex flex-wrap gap-1.5 pt-1"
+                aria-label="Technology stack"
+              >
+                {project.techStack.map((tech) => (
+                  <li key={tech}>
+                    <TechChip name={tech} />
+                  </li>
+                ))}
+              </ul>
+            </ScrollReveal>
           </li>
         ))}
       </ul>

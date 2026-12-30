@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { ScrollReveal } from "../components/scroll-reveal";
 
 export const metadata: Metadata = {
   title: "Extracurriculars",
@@ -80,22 +81,24 @@ export default function Extracurriculars() {
       </dl>
 
       <ul className="divide-y divide-line border-t border-b border-line animate-reveal-body">
-        {extracurriculars.map((activity) => (
-          <li key={activity.title} className="py-6 space-y-2">
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-              <div className="min-w-0">
-                <h2 className="text-heading text-ink">{activity.title}</h2>
-                <p className="text-small font-medium text-body">
-                  {activity.role}
-                </p>
+        {extracurriculars.map((activity, index) => (
+          <li key={activity.title} className="py-6">
+            <ScrollReveal delay={index > 0 ? 40 : 0} className="space-y-2">
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                <div className="min-w-0">
+                  <h2 className="text-heading text-ink">{activity.title}</h2>
+                  <p className="text-small font-medium text-body">
+                    {activity.role}
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-control border border-accent/20 bg-accent/10 px-2.5 py-0.5 text-caption font-medium text-accent self-start">
+                  {activity.category}
+                </span>
               </div>
-              <span className="shrink-0 rounded-control border border-accent/20 bg-accent/10 px-2.5 py-0.5 text-caption font-medium text-accent self-start">
-                {activity.category}
-              </span>
-            </div>
-            <p className="max-w-measure text-body text-body pt-1">
-              {activity.description}
-            </p>
+              <p className="max-w-measure text-body text-body pt-1">
+                {activity.description}
+              </p>
+            </ScrollReveal>
           </li>
         ))}
       </ul>
