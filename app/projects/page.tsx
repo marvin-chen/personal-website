@@ -98,12 +98,6 @@ export default function Projects() {
                   </div>
                   <p className="text-meta font-medium text-accent">
                     {project.category}
-                    {project.date ? (
-                      <span className="font-normal text-muted">
-                        {" · "}
-                        {project.date}
-                      </span>
-                    ) : null}
                   </p>
                 </div>
                 {project.github && (
